@@ -188,3 +188,9 @@ body[data-company-page="messages"] .company-page-head { margin-bottom:18px; }
 .dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
 .dialog-actions button{min-height:36px}
 @media(max-width:650px){.company-messages-head{align-items:flex-start;flex-direction:column;margin-bottom:18px}.message-toolbar{align-items:flex-start;flex-direction:column}.message-card{padding:15px}.message-card h3{font-size:17px}.company-message-dialog-panel{padding:22px 18px}}
+
+/* Messages page: open and resolved examples shown together for developer review. */
+body[data-company-page="messages"] .message-section-title{font-size:17px;color:#3a302a;margin:0;font-weight:700}
+body[data-company-page="messages"] .message-section-title span{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;margin-left:5px;border-radius:20px;background:#f7e8e6;color:#a84b4b;font-size:11px}
+body[data-company-page="messages"] .resolved-message-section{margin-top:28px}
+body[data-company-page="messages"] .resolved-message-section>.message-section-title{margin-bottom:12px}
