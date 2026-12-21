@@ -65,3 +65,63 @@ body[data-company-page="home"] .toast { font-size:16px; }
 @media(max-width:480px) {
   body[data-company-page="home"] .company-title-row h1 { font-size:26px; }
 }
+
+
+/* ===== COMPANY APPLICATION — MATCH COMPANY DASHBOARD TYPE SCALE =====
+   Application-only overrides. Keeps the Company Home and frozen Admin UI intact. */
+body[data-company-page="application"] { font-size:18px; line-height:1.5; }
+body[data-company-page="application"] .company-sidebar .nav-label { font-size:11px; }
+body[data-company-page="application"] .company-sidebar .nav a { font-size:14px; line-height:1.3; min-height:38px; }
+body[data-company-page="application"] .company-user { font-size:12px; }
+body[data-company-page="application"] .company-user span { font-size:11px; }
+body[data-company-page="application"] .company-account { font-size:14px; }
+body[data-company-page="application"] .company-page-head h1 { font-size:34px; line-height:1.2; }
+body[data-company-page="application"] .company-page-head p { font-size:17px; line-height:1.45; }
+body[data-company-page="application"] .company-action-banner { padding:18px 20px 18px 22px; min-height:108px; }
+body[data-company-page="application"] .company-action-banner .eyebrow { font-size:13px; }
+body[data-company-page="application"] .company-action-banner h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="application"] .company-action-banner p { font-size:16px; line-height:1.5; }
+body[data-company-page="application"] .application-card { padding:18px 20px 20px; }
+body[data-company-page="application"] .application-card h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="application"] .section-intro { font-size:14px; line-height:1.45; }
+body[data-company-page="application"] .application-sections { gap:8px; }
+body[data-company-page="application"] .application-toggle { min-height:54px; padding:10px 14px; grid-template-columns:minmax(0,1fr) auto 24px; }
+body[data-company-page="application"] .application-toggle b { font-size:15px; line-height:1.3; }
+body[data-company-page="application"] .application-toggle small { font-size:12px; line-height:1.4; }
+body[data-company-page="application"] .application-toggle strong { font-size:13px; }
+body[data-company-page="application"] .application-toggle i { font-size:19px; }
+body[data-company-page="application"] .application-content { padding:16px; }
+body[data-company-page="application"] .field-grid { gap:14px 16px; }
+body[data-company-page="application"] .field-grid label { font-size:13px; gap:6px; }
+body[data-company-page="application"] .field-grid input,
+body[data-company-page="application"] .field-grid select,
+body[data-company-page="application"] .location-select select { height:40px; padding:8px 10px; font-size:14px; }
+body[data-company-page="application"] .outline-action,
+body[data-company-page="application"] .company-primary,
+body[data-company-page="application"] .company-secondary { min-height:38px; padding:8px 14px; font-size:14px; }
+body[data-company-page="application"] .new-entry-title { font-size:15px; }
+body[data-company-page="application"] .integrity-heading h3 { font-size:18px; }
+body[data-company-page="application"] .integrity-heading p { font-size:14px; line-height:1.5; }
+body[data-company-page="application"] .location-select { font-size:14px; padding:9px 12px; }
+body[data-company-page="application"] .integrity-item { padding:14px; gap:20px; }
+body[data-company-page="application"] .integrity-item b { font-size:15px; }
+body[data-company-page="application"] .integrity-item p { font-size:14px; line-height:1.5; }
+body[data-company-page="application"] .integrity-item small { font-size:12px; line-height:1.45; }
+body[data-company-page="application"] .integrity-controls { min-width:220px; gap:12px; }
+body[data-company-page="application"] .integrity-controls label { font-size:14px; }
+body[data-company-page="application"] .integrity-controls input[type=file] { max-width:190px; font-size:12px; }
+body[data-company-page="application"] .application-actions { gap:12px; margin-top:16px; }
+body[data-company-page="application"] .application-actions .company-primary,
+body[data-company-page="application"] .application-actions .company-secondary { min-width:160px; }
+@media(max-width:760px) {
+  body[data-company-page="application"] .company-page-head h1 { font-size:29px; }
+  body[data-company-page="application"] .company-page-head p { font-size:15px; }
+  body[data-company-page="application"] .application-toggle { grid-template-columns:minmax(0,1fr) auto 18px; gap:8px; }
+  body[data-company-page="application"] .application-toggle b { font-size:14px; }
+  body[data-company-page="application"] .application-content { padding:12px; }
+}
+@media(max-width:480px) {
+  body[data-company-page="application"] .company-page-head h1 { font-size:26px; }
+  body[data-company-page="application"] .application-toggle { padding:9px 10px; }
+  body[data-company-page="application"] .application-toggle small { max-width:none; }
+}
