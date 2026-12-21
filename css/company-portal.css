@@ -239,3 +239,7 @@ body[data-company-page="certified-home"] .certified-messages .company-table a{co
 body[data-company-page="certified-home"] .cert-message-count{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#b63e36;color:#fff;font-size:10px;margin-left:5px}
 @media(max-width:800px){body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid article{border:0;padding:0}}
 @media(max-width:600px){body[data-company-page="certified-home"] .cert-download-grid{grid-template-columns:1fr}body[data-company-page="certified-home"] .certified-title h1{font-size:28px}body[data-company-page="certified-home"] .certified-attestation{align-items:flex-start;flex-direction:column;gap:12px}}
+
+/* Developer navigation between pre-certification and certified Company views. */
+body[data-company-page="home"] .company-topbar .company-preview-link{margin-right:auto;color:#9b4b2e;font-size:12px;font-weight:700;text-decoration:none}
+body[data-company-page="home"] .company-topbar .company-preview-link:hover{text-decoration:underline}
