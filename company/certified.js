@@ -40,6 +40,11 @@ let attestationReviewMode="primary";
 function configureAttestationReview(mode){
   attestationReviewMode=mode;
   const officer=mode==="officer";
+  attestationDialog?.classList.toggle("officer-review-mode",officer);
+  attestationDialog?.querySelectorAll(".attestation-review-grid input").forEach(field=>{
+    field.readOnly=officer;
+    field.tabIndex=officer?-1:0;
+  });
   document.getElementById("attestationReviewerRole").textContent=officer
     ?"Harbor Steel Systems · 2027 · Jordan Reed (Corporate Officer)"
     :"Harbor Steel Systems · 2027 · Dana Brooks (Primary Contact)";
