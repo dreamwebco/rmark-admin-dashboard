@@ -75,3 +75,45 @@ button{font:inherit;cursor:pointer}
 .nav a:first-child .ico {
   background-image: url("../assets/dashboard-grid.svg");
 }
+
+
+/* ===== SORTABLE TABLE HEADERS ===== */
+th.sortable-column { padding: 0; }
+.table-sort-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  width: 100%;
+  min-height: inherit;
+  padding: inherit;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.table-sort-button:hover { color: var(--rust, #a84420); }
+.table-sort-button:focus-visible {
+  outline: 2px solid var(--rust, #a84420);
+  outline-offset: -3px;
+  border-radius: 3px;
+}
+.table-sort-indicator {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: currentColor;
+  opacity: .55;
+  font-size: .9em;
+  line-height: 1;
+}
+th[aria-sort="ascending"] .table-sort-indicator,
+th[aria-sort="descending"] .table-sort-indicator {
+  color: var(--rust, #a84420);
+  opacity: 1;
+}
