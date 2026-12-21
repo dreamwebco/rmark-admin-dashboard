@@ -24,3 +24,34 @@ button{font:inherit;cursor:pointer}
 .toast{position:fixed;bottom:22px;right:22px;background:#2d211a;color:#fff;padding:11px 15px;border-radius:7px;box-shadow:0 5px 20px #0002;opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s;z-index:20;font-size:14px}
 .toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;padding:10px 14px}.brand{height:58px;margin-bottom:12px}.nav-label{margin-left:3px}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav a,.nav button{font-size:12px;padding:8px}.nav .ico{font-size:14px;width:15px;flex-basis:15px}.user{display:none}.main{margin-left:0;padding:18px 14px 30px}}
+
+
+/* ===== Figma-exported workspace navigation icons =====
+   Keep the icon artwork in assets/ and use the same proportions on every page. */
+.nav .ico {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.nav a:nth-child(2) .ico {
+  background-image: url("../assets/196065c124ba2270.svg");
+}
+.nav a:nth-child(3) .ico {
+  background-image: url("../assets/2493743dc0afa5e2.svg");
+}
+.nav a:nth-child(4) .ico {
+  background-image: url("../assets/e9de3f332e6e1003.svg");
+}
+.nav a:nth-child(5) .ico {
+  background-image: url("../assets/28b57386111c0637.svg");
+}
+@media (max-width: 760px) {
+  .nav .ico { width: 20px; height: 20px; flex-basis: 20px; }
+}
