@@ -18,9 +18,9 @@ document.getElementById("saveQed")?.addEventListener("click",()=>notify("QED cha
 document.getElementById("manageQedForm")?.addEventListener("submit",e=>{e.preventDefault();notify("QED submitted for review. This is a prototype preview.");});
 document.getElementById("saveNewQed")?.addEventListener("click",()=>{notify("New QED saved. This is a prototype preview.");addModal?.close();});
 document.getElementById("addQedForm")?.addEventListener("submit",e=>{e.preventDefault();notify("New QED submitted for review. This is a prototype preview.");addModal?.close();});
-document.addEventListener("click",e=>{
+document.addEventListener("click",e=>{\nconst open=e.target.closest("[data-open-modal]");if(open){const target=document.getElementById(open.dataset.openModal);if(target&&!target.open)target.showModal();return;}\nconst close=e.target.closest("[data-close-modal]");if(close){close.closest("dialog")?.close();return;}
 const trigger=e.target.closest("[data-preview-document]");if(trigger){const modal=document.getElementById("documentPreviewModal");document.getElementById("documentPreviewFilename").textContent=trigger.dataset.previewDocument;openDialog(modal);}
 const close=e.target.closest("[data-close-modal]");if(close)close.closest("dialog")?.close();
 });
-const preview=document.getElementById("documentPreviewModal");preview?.addEventListener("click",e=>{if(e.target===preview)preview.close();});
+const preview=document.getElementById("documentPreviewModal");preview?.addEventListener("click",e=>{if(e.target===preview)preview.close();});\ndocument.getElementById("officerForm")?.addEventListener("submit",e=>{e.preventDefault();document.getElementById("officerModal")?.close();notify("Corporate Officer details updated in this prototype.");});\ndocument.getElementById("officerModal")?.addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 })();
