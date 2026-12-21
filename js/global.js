@@ -410,3 +410,91 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
     });
   });
 })();
+
+
+/* ===== PDF SCREENS 22–31: COMMUNICATIONS AND MAINTENANCE =====
+   Shared interactions for the submitted application, thread views,
+   annual attestation directory and standards directory.
+*/
+(() => {
+  "use strict";
+
+  const toast = document.getElementById("toast");
+  let toastTimer;
+
+  function notify(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+  }
+
+  document.querySelectorAll("[data-resolve-thread]").forEach((button) => {
+    button.addEventListener("click", () => {
+      notify("Thread marked as resolved in this demo.");
+      button.textContent = "Resolved";
+      button.disabled = true;
+    });
+  });
+
+  document.querySelectorAll("[data-send-reply]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const field = document.getElementById("threadReply");
+      if (!field || !field.value.trim()) {
+        notify("Write a reply before sending.");
+        field?.focus();
+        return;
+      }
+      notify("Reply added to this sample conversation.");
+      field.value = "";
+    });
+  });
+
+  const resolveDialog = document.getElementById("resolveDialog");
+  document.querySelector("[data-resolve-all]")?.addEventListener("click", () => {
+    if (resolveDialog?.showModal) resolveDialog.showModal();
+    else notify("Resolve comments confirmation is unavailable in this browser.");
+  });
+  document.querySelector("[data-close-dialog]")?.addEventListener("click", () => resolveDialog?.close());
+  document.querySelector("[data-confirm-resolve]")?.addEventListener("click", () => {
+    resolveDialog?.close();
+    notify("2 comments resolved. Certification has not advanced.");
+    window.location.href = "./northline-engineering-review-resolved.html";
+  });
+
+  document.querySelectorAll("[data-ask-question]").forEach((button) => {
+    button.addEventListener("click", () => notify("Question composer opened in this demo."));
+  });
+
+  document.querySelectorAll(".expand-standard").forEach((button) => {
+    button.addEventListener("click", () => {
+      const row = button.closest("tr");
+      const next = row?.nextElementSibling;
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+      if (next?.classList.contains("standard-expanded")) {
+        next.remove();
+      } else if (!isExpanded && button.dataset.standard === "0") {
+        const detailRow = document.createElement("tr");
+        detailRow.className = "standard-expanded";
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        const table = document.createElement("table");
+        table.className = "nested-table";
+        table.innerHTML = "<thead><tr><th>Company</th><th>Primary Contact Name</th><th>Email</th><th>Last Attested</th></tr></thead><tbody><tr><td>Atlas Storage Systems</td><td>Morgan Parker</td><td>morgan.parker@example.com</td><td>Jan. 22, 2026</td></tr><tr><td>Fox River Storage</td><td>Jordan Smith</td><td>jordan.smith@example.com</td><td>Jan. 14, 2027</td></tr><tr><td>Oakridge Steel Works</td><td>Cameron Lee</td><td>cameron.lee@example.com</td><td>Jan. 28, 2026</td></tr><tr><td>Valley Steel Systems</td><td>Sam Rivera</td><td>sam.rivera@example.com</td><td>Jan. 19, 2027</td></tr></tbody>";
+        cell.append(table);
+        detailRow.append(cell);
+        row.after(detailRow);
+      }
+
+      const nextExpanded = !isExpanded;
+      button.setAttribute("aria-expanded", String(nextExpanded));
+      button.textContent = nextExpanded ? "⌃" : "⌄";
+    });
+  });
+
+  document.querySelectorAll("[data-toast]").forEach((button) => {
+    button.addEventListener("click", () => notify(button.dataset.toast));
+  });
+})();
