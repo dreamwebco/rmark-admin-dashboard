@@ -505,3 +505,39 @@ body[data-company-page="manage-qeds"] .company-page-head p,body[data-company-pag
 .qed-final-cert{margin-top:2px}
 @media(max-width:850px){.qed-fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.qed-section-head,.qed-detail-heading{align-items:flex-start;flex-direction:column}.qed-fields-grid{grid-template-columns:1fr}.qed-form-actions{align-items:stretch;flex-direction:column}.qed-form-actions>*{width:100%;text-align:center}.qed-list-card,.qed-details-card{padding:13px}.qed-qualifications summary{align-items:flex-start;flex-direction:column;gap:3px}}
+
+
+/* ===== COMPANY QED MODALS — PDF PAGES 11–13 ===== */
+.qed-modal{width:min(840px,calc(100vw - 40px));max-width:none;max-height:calc(100vh - 48px);padding:0;border:0;border-radius:10px;background:#fff;color:#302923;box-shadow:0 18px 60px #1b120d40;overflow:auto}
+.qed-modal::backdrop{background:rgba(34,29,25,.48)}
+.qed-modal-shell{padding:18px 20px 20px}
+.qed-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 0 14px}
+.qed-modal-head h2{font-size:24px;line-height:1.2;margin:0 0 3px}
+.qed-modal-head p{font-size:13px;color:#81766e;margin:0}
+.qed-modal-close{width:32px;height:32px;flex:0 0 32px;border:1px solid #e5ddd5;border-radius:7px;background:#fff;color:#984a2c;font-size:23px;line-height:1;cursor:pointer}
+.qed-modal .qed-list-card,.qed-modal .qed-details-card{padding:14px;margin:0 0 12px;box-shadow:none}
+.qed-modal .qed-details-card:last-child{margin-bottom:0}
+.qed-modal .qed-section-head h2,.qed-modal .qed-detail-heading h2{font-size:17px}
+.qed-modal .qed-section-head p{font-size:11px}
+.qed-modal .qed-table{font-size:11px;min-width:650px}
+.qed-modal .qed-table th{font-size:10px;padding:9px 8px}
+.qed-modal .qed-table td{padding:10px 8px}
+.qed-modal .qed-fields-grid{gap:10px 14px}
+.qed-modal .qed-fields-grid label{font-size:10px}
+.qed-modal .qed-fields-grid input{height:34px;font-size:12px}
+.qed-modal .qed-qualifications summary{min-height:36px}
+.qed-modal .qed-qualifications summary strong{font-size:12px}
+.qed-modal .qed-qualification-body{font-size:12px}
+.qed-modal .qed-qualification-body>strong{font-size:12px}
+.qed-modal .qed-qualification-body>p,.qed-modal .qed-check{font-size:11px}
+.qed-modal .qed-upload-row{font-size:11px}
+.qed-modal .qed-form-actions .company-primary,.qed-modal .qed-form-actions .company-secondary{font-size:12px;min-height:32px;padding:6px 12px}
+.qed-add-modal{width:min(840px,calc(100vw - 40px))}
+.qed-add-modal .add-qed-card{padding:14px;margin:0}
+.qed-add-modal .add-qed-card>h2{font-size:17px;margin-bottom:12px}
+.qed-add-modal .qed-certification-copy>strong{font-size:12px}
+.qed-add-modal .qed-certification-copy>p,.qed-add-modal .qed-check{font-size:11px;line-height:1.45}
+.qed-add-modal .qed-new-qualifications{gap:12px}
+.qed-add-modal .qed-new-qualifications .qed-check{min-height:0}
+.stakeholder-modal-trigger{display:inline-flex;align-items:center;justify-content:center;min-width:100px;padding:7px 12px;border:1px solid #e7ded5;border-radius:5px;background:#fff;color:#984a2c;font-size:14px;font-weight:700;cursor:pointer}
+@media(max-width:650px){.qed-modal{width:calc(100vw - 18px);max-height:calc(100vh - 18px)}.qed-modal-shell{padding:12px}.qed-modal-head h2{font-size:20px}.qed-modal .qed-section-head{align-items:flex-start;flex-direction:column}.qed-modal .qed-fields-grid{grid-template-columns:1fr 1fr}.qed-modal .qed-form-actions{flex-wrap:wrap}}
