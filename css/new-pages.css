@@ -271,3 +271,8 @@ dialog.app-modal::backdrop { background: rgba(0,0,0,.44); }
   #addCompanyModal .app-modal-head h2,.standard-modal .app-modal-head h2,.standard-modal h2 { font-size:24px; }
   .standard-modal .app-modal-actions button { min-height:44px; }
 }
+
+
+/* Exported chevron used by the Standards Directory expand controls. */
+.expand-standard .chevron-icon { width: 16px; height: 16px; vertical-align: middle; }
+.expand-standard .chevron-down { transform: rotate(180deg); }
