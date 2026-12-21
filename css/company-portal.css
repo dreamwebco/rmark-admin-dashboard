@@ -641,3 +641,30 @@ body[data-company-page="manage-qeds"] .company-page-head p,body[data-company-pag
 .company-portal .attestation-review-footer .company-primary{background:var(--rust);border-color:var(--rust);color:#fff}
 @media(max-width:680px){.attestation-review-head{grid-template-columns:1fr 30px}.attestation-review-deadline{grid-column:1;grid-row:2}.attestation-review-head .company-modal-close{grid-column:2;grid-row:1}.attestation-review-grid,.officer-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.attestation-review-footer{flex-wrap:wrap}.attestation-review-footer>span{width:100%;order:3}}
 @media(max-width:420px){.attestation-review-grid,.officer-review-grid{grid-template-columns:1fr}.attestation-review-head h2{font-size:19px}.attestation-review-scroll{padding-left:12px;padding-right:12px}.attestation-review-footer{padding:10px 12px}}
+
+
+/* ===== CORPORATE OFFICER ATTESTATION REVIEW — PDF PAGES 30–31 =====
+   Officer review is a read-only review of the submitted application.
+   Render each populated field as a label/value pair, as shown in the PDF. */
+.attestation-review-modal.officer-review-mode .attestation-review-grid input[readonly] {
+  height:auto;
+  min-height:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#302923;
+  font:inherit;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.4;
+  outline:0;
+  box-shadow:none;
+  cursor:default;
+}
+.attestation-review-modal.officer-review-mode .attestation-review-grid label {
+  gap:3px;
+  color:#655950;
+  font-size:11px;
+  font-weight:600;
+}
