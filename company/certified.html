@@ -6,12 +6,24 @@
 <main class="main company-main">
 <header class="company-topbar"><span class="role-pill">Primary Contact</span><b>Harbor Steel Systems</b></header>
 <header class="certified-title"><div class="company-monogram">HS</div><div><span class="certified-badge">CERTIFIED</span><h1>Your Certification</h1><p>Harbor Steel Systems · MH16.1 Roll-Formed</p></div></header>
+<nav class="attestation-state-nav" aria-label="Certified Home status previews">
+  <span>STATUS PREVIEWS</span>
+  <a href="?state=open" data-state-link="open">PDF 24 · Window Open</a>
+  <a href="?state=waiting" data-state-link="waiting">PDF 27 · Waiting for Officer</a>
+  <a href="?state=officer" data-state-link="officer">PDF 29 · Officer Action</a>
+  <a href="?state=complete" data-state-link="complete">PDF 32 · Complete</a>
+</nav>
+<section class="attestation-status-banner" id="attestationStatus" aria-live="polite">
+  <div class="attestation-status-copy"><span class="attestation-status-kicker" id="attestationKicker"></span><h2 id="attestationHeading"></h2><p id="attestationDescription"></p></div>
+  <div class="attestation-status-deadline" id="attestationDeadline"><strong>19 days left</strong><span>Closes Jan 31</span></div>
+  <div class="attestation-status-actions" id="attestationActions"></div>
+</section>
 <section class="cert-download-section"><h2>Downloads and Agreements</h2><p>Once certification is issued, download your R-Mark graphics and view your signed license agreement.</p><div class="cert-download-grid">
 <article class="cert-download-card"><span class="eyebrow">01 / APPROVED GRAPHICS</span><h3>R-Mark Graphics</h3><p>Download the approved graphics for your company.</p><a class="company-primary" href="#" id="downloadGraphics">Download graphics</a></article>
 <article class="cert-download-card"><span class="eyebrow">02 / SIGNED AGREEMENT</span><h3>Signed License Agreement</h3><p class="agreement-filename">Signed License Agreement.pdf</p><button class="company-secondary" id="viewAgreement">View agreement</button></article>
 </div></section>
 <section class="company-card certified-stakeholders"><h2>Company Stakeholders</h2><div class="stakeholder-grid"><article><span>Primary Contact</span><h3>Dana Brooks</h3><p>Coordinates application and communications.</p><small>Admin changes this role</small></article><article><span>QED</span><h3>Morgan Ellis · Active</h3><p>Provides engineering qualifications.</p><button data-company-placeholder="Manage QEDs">Manage QEDs</button></article><article><span>Corporate Officer</span><h3>Jordan Reed</h3><p>Confirms application and annual attestation.</p><button data-company-placeholder="Manage Officer">Manage Officer</button></article><article><span>Reviewing Engineer</span><h3>Alex Rivera</h3><p>Performs the independent engineering review.</p><button data-company-placeholder="Manage Engineer">Manage Engineer</button></article></div></section>
-<section class="company-card certified-attestation"><div><h2>Annual Attestation</h2><p>The window is closed. Your past attestations remain available.</p></div><button class="company-secondary" id="viewHistory">View attestation history</button></section>
+
 <section class="company-card certified-messages"><h2>Your Messages</h2><p class="section-intro">Your questions and requests with RMark Admin.</p><div class="company-table-wrap"><table class="company-table"><thead><tr><th>Message</th><th>From</th><th>Status</th><th></th></tr></thead><tbody><tr><td>Question about certification graphics</td><td>RMark Admin</td><td><span class="message-status unresolved">Unresolved</span></td><td><a href="./messages.html">Open thread ›</a></td></tr></tbody></table></div></section>
 </main><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <script src="./certified.js" defer></script></body></html>
