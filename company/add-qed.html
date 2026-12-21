@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R-Mark Certification · Add New QED</title><link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/company-portal.css"></head>
+<body class="company-portal" data-company-page="add-qed">
+<div class="app">
+<aside class="sidebar company-sidebar"><a class="brand" href="./dashboard.html"><img src="../assets/logo.png" alt="R-Mark Certification"></a><div class="nav-label">COMPANY PORTAL</div><nav class="nav"><a href="./dashboard.html">Home</a><a href="./application.html">Application</a><a href="./messages.html">Messages</a><a href="#" data-company-placeholder="Company Details">Company Details</a></nav><div class="company-user"><b>Primary Contact</b><span>Harbor Steel Systems</span></div></aside>
+<main class="main company-main">
+<header class="company-topbar"><a class="qed-back-link" href="./manage-qeds.html">← Manage QEDs</a><span class="role-pill">Role: Primary Contact</span></header>
+<header class="company-page-head"><h1>Add New QED</h1><p>Harbor Steel Systems · Qualified Engineering Delegates</p></header>
+<section class="qed-details-card add-qed-card">
+<h2>New QED Details and Qualifications</h2>
+<form id="addQedForm">
+<div class="qed-fields-grid">
+<label>Qualified Engineering Delegate (QED) Name<input name="name" required placeholder="Enter QED name"></label>
+<label>QED Title<input name="title" required placeholder="Enter QED title"></label>
+<label>Phone Number<input name="phone" required placeholder="Enter phone number"></label>
+<label>E-mail<input type="email" name="email" required placeholder="Enter e-mail"></label>
+<label>End Date<input name="endDate" placeholder="MM/DD/YYYY"></label>
+</div>
+<div class="qed-certification-copy"><strong>I certify the following statement to be true:</strong><p>I am an Engineer with a primary responsibility of ensuring that my company’s business practices and/or storage rack system designs conform to the requirements of the applicable RMI Standards.</p></div>
+<div class="qed-new-qualifications">
+<label class="qed-check"><input type="checkbox" name="qualification" value="bachelors"><span>I hold a Bachelor of Science degree in engineering or engineering technology, and I have at least five years of engineering work experience for storage rack systems or related equipment. A copy of my diploma (or transcript) and a statement of my work history is attached.</span></label>
+<label class="qed-check"><input type="checkbox" name="qualification" value="associate"><span>I hold an Associate Degree in engineering or engineering technology, and I have at least ten years of engineering work experience for storage rack systems or related equipment. A copy of my diploma (or transcript) and a statement of my work history is attached.</span></label>
+<label class="qed-check"><input type="checkbox" name="qualification" value="pe"><span>I hold a Professional Engineer license and I have five years of engineering work experience for storage rack systems or related equipment. A copy of my license (or certificate) and a statement of work history is attached.</span></label>
+<label class="qed-check qed-final-cert"><input type="checkbox" name="certify" required><span>I hereby certify that I meet the Qualified Engineering Delegate requirements on behalf of my company.</span></label>
+</div>
+<div class="qed-form-actions"><a class="company-secondary" href="./manage-qeds.html">Cancel</a><button class="company-secondary" type="button" id="saveNewQed">Save &amp; Close</button><button class="company-primary" type="submit">Submit for Review</button></div>
+</form>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main></div><script src="./qeds.js" defer></script></body></html>
