@@ -202,3 +202,40 @@ body[data-company-page="messages"] .thread-reply-row{display:flex;align-items:ce
 body[data-company-page="messages"] .thread-reply-row .company-primary{font-size:13px;min-height:34px;padding:7px 13px}
 body[data-company-page="messages"] .thread-reply-row span{font-size:13px;color:#514840}
 @media(max-width:480px){body[data-company-page="messages"] .thread-reply-row{align-items:flex-start;flex-direction:column;gap:7px}}
+
+/* ===== COMPANY CERTIFIED HOME — PDF PAGE 21 ===== */
+body[data-company-page="certified-home"] .company-main{padding-bottom:36px}
+body[data-company-page="certified-home"] .company-topbar{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+body[data-company-page="certified-home"] .certified-title{display:flex;align-items:center;gap:15px;margin:14px 0 26px}
+body[data-company-page="certified-home"] .certified-title h1{font-size:34px;line-height:1.12;margin:5px 0 3px;color:#382f2a}
+body[data-company-page="certified-home"] .certified-title p{font-size:14px;margin:0;color:#766b63}
+body[data-company-page="certified-home"] .certified-badge{display:inline-block;background:#e3f0e8;color:#47765c;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:800;letter-spacing:.04em}
+body[data-company-page="certified-home"] .cert-download-section{margin-bottom:22px}
+body[data-company-page="certified-home"] .cert-download-section>h2{font-size:19px;margin:0 0 4px}
+body[data-company-page="certified-home"] .cert-download-section>p{font-size:13px;color:#766b63;margin:0 0 13px}
+body[data-company-page="certified-home"] .cert-download-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+body[data-company-page="certified-home"] .cert-download-card{background:#fff;border:1px solid #e4ddd6;border-radius:9px;padding:16px 18px;min-height:120px}
+body[data-company-page="certified-home"] .cert-download-card .eyebrow{font-size:10px;color:#9b4b2e;font-weight:800;letter-spacing:.05em}
+body[data-company-page="certified-home"] .cert-download-card h3{font-size:17px;margin:8px 0 5px;color:#382f2a}
+body[data-company-page="certified-home"] .cert-download-card p{font-size:12px;color:#766b63;margin:0 0 12px}
+body[data-company-page="certified-home"] .cert-download-card .agreement-filename{color:#9b4b2e}
+body[data-company-page="certified-home"] .cert-download-card .company-primary,body[data-company-page="certified-home"] .cert-download-card .company-secondary{display:inline-flex;align-items:center;text-decoration:none;font-size:12px;min-height:33px;padding:7px 12px}
+body[data-company-page="certified-home"] .certified-stakeholders{margin-bottom:14px}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid article{padding:0 12px;border-right:1px solid #e5ddd6}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid article:first-child{padding-left:0}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid article:last-child{border:0}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid article>span{font-size:11px}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid h3{font-size:14px;margin:5px 0}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid p{font-size:11px;line-height:1.4;min-height:30px}
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid button{border:1px solid #e1d8d0;background:#fff;color:#9b4b2e;border-radius:4px;padding:5px 10px;font-size:11px;cursor:pointer}
+body[data-company-page="certified-home"] .certified-attestation{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+body[data-company-page="certified-home"] .certified-attestation h2,body[data-company-page="certified-home"] .certified-messages h2{font-size:16px;margin:0 0 4px}
+body[data-company-page="certified-home"] .certified-attestation p,body[data-company-page="certified-home"] .certified-messages .section-intro{font-size:12px;color:#766b63;margin:0}
+body[data-company-page="certified-home"] .certified-attestation .company-secondary{font-size:12px;min-height:33px}
+body[data-company-page="certified-home"] .certified-messages .company-table{font-size:11px}
+body[data-company-page="certified-home"] .certified-messages .company-table td{padding:9px}
+body[data-company-page="certified-home"] .certified-messages .company-table a{color:#9b4b2e;text-decoration:none;font-weight:700}
+body[data-company-page="certified-home"] .cert-message-count{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#b63e36;color:#fff;font-size:10px;margin-left:5px}
+@media(max-width:800px){body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid article{border:0;padding:0}}
+@media(max-width:600px){body[data-company-page="certified-home"] .cert-download-grid{grid-template-columns:1fr}body[data-company-page="certified-home"] .certified-title h1{font-size:28px}body[data-company-page="certified-home"] .certified-attestation{align-items:flex-start;flex-direction:column;gap:12px}}
