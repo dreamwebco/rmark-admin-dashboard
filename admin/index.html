@@ -4,33 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R-Mark Certification · Admin Dashboard</title>
-<style>
-:root{--ink:#29231f;--muted:#81766e;--rust:#a84420;--rust-dark:#873416;--cream:#f8f5f0;--paper:#fffdfa;--line:#e7ded5;--sand:#f1ebe3;--green:#dcebe1;--green-ink:#39745a;--shadow:0 1px 2px #2c1b1010}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:158px;background:linear-gradient(180deg,#2b1a12,#1e1713 72%,#35251c);color:#f8eee5;padding:10px 9px;display:flex;flex-direction:column;z-index:5}.brand{height:72px;border:1px solid #80644f;border-radius:5px;background:#38251b;display:flex;align-items:center;justify-content:center;flex-direction:column;margin-bottom:24px;box-shadow:inset 0 0 0 2px #ffffff0a}.brand-mark{background:#f7eee3;color:#24170f;border-radius:3px;padding:2px 9px;font-weight:900;font-size:21px;line-height:1.1;letter-spacing:-1px}.brand small{font-size:10px;font-weight:700;margin-top:5px}.nav-label{font-size:8px;font-weight:800;letter-spacing:.08em;color:#c4ad9a;margin:0 7px 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#e8d9cc;text-align:left;padding:10px 9px;border-radius:5px;display:flex;align-items:center;gap:9px;font-size:12px}.nav button:hover{background:#ffffff12}.nav button.active{background:#a94420;color:white;box-shadow:inset 0 0 0 1px #c65c32}.nav .ico{width:15px;text-align:center;font-size:15px}.count{margin-left:auto;background:#4d6174;color:white;border-radius:4px;padding:1px 5px;font-size:10px}.count.red{background:#b92d36}.user{margin-top:auto;border-top:1px solid #806c5b;padding:12px 6px 5px;display:flex;align-items:center;gap:8px;font-size:10px}.avatar{width:23px;height:23px;border-radius:50%;background:#a94420;display:grid;place-items:center;font-size:9px;font-weight:800}.user span{display:block;color:#c7b8aa;font-size:9px}.main{margin-left:158px;padding:25px 28px 40px;max-width:1600px}.page-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:16px}.page-head h1{font-size:26px;line-height:1.2;margin:0 0 5px;font-weight:750;letter-spacing:-.035em}.sub{color:var(--muted);font-size:12px}.primary{background:var(--rust);color:white;border:1px solid var(--rust);border-radius:5px;padding:10px 15px;font-size:11px;font-weight:700;box-shadow:var(--shadow)}.primary:hover{background:var(--rust-dark)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px 8px}.panel-title{font-weight:750;font-size:16px}.panel-desc{font-size:11px;color:var(--muted);margin-top:1px}.collapse{border:0;background:var(--sand);color:#8b4a2e;border-radius:5px;width:26px;height:25px;font-size:14px}.follow-panel{border-left:3px solid #e78a4c}.follow-top{background:#f0e9df;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}.follow-top strong{font-size:15px}.eyebrow{font-size:9px;font-weight:800;color:#9c4929;letter-spacing:.04em}.table-wrap{padding:0 14px 9px;overflow-x:auto}.follow-table{width:100%;border-collapse:collapse;min-width:720px;font-size:10px}.follow-table th{text-align:left;color:#756960;font-size:8px;letter-spacing:.06em;padding:9px 5px 6px}.follow-table td{padding:8px 5px;border-top:1px solid #eee7df;vertical-align:middle}.type{font-weight:750;color:#9c4929}.company{display:block;color:#7d7168;font-size:9px}.link-btn{border:1px solid var(--line);background:white;border-radius:5px;padding:5px 10px;color:#8f4225;font-size:9px;font-weight:700;white-space:nowrap}.routine{font-size:9px;color:#84786f;border-top:1px solid #eee7df;padding:8px 5px 0}.workflow-head{padding-bottom:10px}.workflow-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill{border:1px solid #e1b49d;background:#f6dfd1;color:#91401f;border-radius:5px;padding:6px 10px;font-size:10px;font-weight:750}.pill.green{background:var(--green);border-color:#b9d2c2;color:var(--green-ink)}.pill.blue{background:#e7edf3;border-color:#cbd5df;color:#526579}.workflow-body{padding:0 14px 14px}.stage-label{background:#f0ebe5;border-radius:4px;padding:4px 8px;font-size:10px;font-weight:800;color:#57483e;margin:0 0 5px}.stage-label b{color:#a54c2a;margin-right:8px}.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.workflow-grid.two{grid-template-columns:1fr 1fr}.stage-card{border:1px solid var(--line);border-radius:7px;background:white;padding:10px;min-height:112px}.stage-card h3{font-size:12px;margin:0 0 1px}.stage-meta{font-size:9px;color:#8c7f75;margin-bottom:5px}.stage-count{float:right;color:#6f655e;font-size:9px}.stage-copy{font-size:9px;color:#847970;min-height:27px}.empty{border-top:1px solid var(--line);margin-top:7px;padding-top:9px;color:#8a8078;font-size:9px}.company-link{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f7f1eb;border-radius:4px;margin-top:4px;padding:6px 7px;font-size:9px;color:#874125;font-weight:700;text-align:left;border:0;width:100%}.company-link:hover{background:#f2e2d7}.company-link small{font-size:8px;color:#82756b;font-weight:500;white-space:nowrap}.attestation{padding-bottom:12px}.att-icon{color:#a64a28;margin-right:7px}.att-summary{font-size:9px;color:#9c4929;margin:0 15px 8px}.att-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 14px}.att-card{border:1px solid var(--line);background:#fcfaf7;border-radius:7px;padding:9px;min-height:120px}.att-card h3{font-size:10px;margin:0 0 8px;display:flex;justify-content:space-between;gap:6px}.att-card h3 strong{font-size:13px}.att-card .company-link{font-weight:600}.footer-note{font-size:9px;color:#8c8178;padding:2px 15px 0}.hidden{display:none!important}.toast{position:fixed;right:20px;bottom:20px;background:#2e241e;color:white;padding:10px 14px;border-radius:6px;box-shadow:0 8px 24px #0002;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:900px){.main{padding:20px 18px;margin-left:145px}.sidebar{width:145px}.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.att-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.sidebar{position:static;width:auto;height:auto;padding:8px;display:block}.brand{height:54px;margin:0 0 8px}.nav-label,.user{display:none}.nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.nav button{justify-content:center;flex-direction:column;gap:2px;padding:7px 2px;font-size:9px}.nav .ico{font-size:14px}.count{display:none}.main{margin:0;padding:17px 12px 28px}.page-head h1{font-size:22px}.workflow-grid,.workflow-grid.two{grid-template-columns:1fr}.att-grid{grid-template-columns:1fr 1fr}.workflow-actions{width:100%}.pill{font-size:9px;padding:5px 7px}}
-@media(max-width:390px){.att-grid{grid-template-columns:1fr}.page-head{align-items:center}.primary{padding:8px 9px;font-size:10px}}
-</style>
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/company.css">
+<link rel="stylesheet" href="../css/new-pages.css">
+
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">DMT</div><small>R-Mark Certification</small></div>
+  <div class="brand"><img src="../assets/logo.png" alt="R-Mark Certification logo"></div>
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav" aria-label="Main navigation">
-    <button class="active" data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
-    <button data-view="companies"><span class="ico">▤</span>Companies <span class="count">17</span></button>
-    <button data-view="annual"><span class="ico">▦</span>Annual Attestation <span class="count">8</span></button>
-    <button data-view="maintenance"><span class="ico">☷</span>Maintenance</button>
-    <button data-view="communications"><span class="ico">♧</span>Communications <span class="count red">2</span></button>
+    <a class="active" href="./index.html"><span class="ico">▦</span>Dashboard</a>
+    <a href="./companies.html"><span class="ico">▤</span>Companies <span class="count">17</span></a>
+    <a href="./annual-attestation.html"><span class="ico">▦</span>Annual Attestation <span class="count">8</span></a>
+    <a href="./maintenance.html"><span class="ico">☷</span>Maintenance</a>
+    <a href="./communications.html"><span class="ico">♧</span>Communications <span class="count red">2</span></a>
   </nav>
   <div class="user"><div class="avatar">AD</div><div><b>Admin</b><span>Staff Portal</span></div></div>
 </aside>
 <main class="main">
-  <header class="page-head">
+<div id="dashboardView">
+<header class="page-head">
     <div><h1>Dashboard</h1><div class="sub">See what needs your attention and pick up the next step.</div></div>
-    <button class="primary" id="addCompany">＋ &nbsp;Add New Company</button>
+    <button class="primary" id="addCompany"><img class="ui-icon ui-icon-light" src="../assets/e308a7d32316df3d.svg" alt="" aria-hidden="true"> &nbsp;Add New Company</button>
   </header>
 
   <section class="panel follow-panel">
@@ -39,25 +37,14 @@ button{font:inherit;cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed
       <div class="table-wrap"><table class="follow-table">
         <thead><tr><th>TYPE / COMPANY</th><th>QUESTION OR REQUEST</th><th>ASKED BY</th><th>NEXT ACTION</th><th>WAITING</th><th></th></tr></thead>
         <tbody>
-          <tr><td><span class="type">More Information</span><span class="company">Summit Storage Works · Prepare &amp; Submit</span></td><td><b>Can we use the prior QED credential?</b></td><td>Company → Admin</td><td>Admin to reply</td><td>1 day</td><td><button class="link-btn" data-toast="Opening Summit Storage Works conversation">Open thread →</button></td></tr>
-          <tr><td><span class="type">More Information</span><span class="company">Northline Rack Systems · Engineering Review</span></td><td><b>Please send the signed engineer letter.</b></td><td>Admin → Company</td><td>Company reply overdue</td><td style="color:#a84420;font-weight:700">2 days</td><td><button class="link-btn" data-toast="Opening Northline Rack Systems conversation">Open thread →</button></td></tr>
+          <tr class="follow-row"><td data-label="Type / Company"><span class="type">More Information</span><span class="company">Summit Storage Works · Prepare &amp; Submit</span></td><td data-label="Question or request"><b>Can we use the prior QED credential?</b></td><td data-label="Asked by">Company → Admin</td><td data-label="Next action">Admin to reply</td><td data-label="Waiting">1 day</td><td data-label="Action"><button class="link-btn" data-toast="Opening Summit Storage Works conversation">Open thread →</button></td></tr>
+          <tr class="follow-row"><td data-label="Type / Company"><span class="type">More Information</span><span class="company">Northline Rack Systems · Engineering Review</span></td><td data-label="Question or request"><b>Please send the signed engineer letter.</b></td><td data-label="Asked by">Admin → Company</td><td data-label="Next action">Company reply overdue</td><td data-label="Waiting" style="color:#a84420;font-weight:700">2 days</td><td data-label="Action"><button class="link-btn" data-toast="Opening Northline Rack Systems conversation">Open thread →</button></td></tr>
         </tbody></table><div class="routine">Routine emails stay in the company’s Communications history.</div></div>
     </div>
   </section>
 
-  <section class="panel attestation hidden" id="attestationPanel">
-    <div class="panel-head"><div><div class="panel-title"><span class="att-icon">▦</span>Annual Attestation</div><div class="panel-desc">Track annual attestation for eligible certified companies.</div></div><button class="link-btn" data-toast="Opening all 8 attestations">▤ View 8 attestations</button></div>
-    <p class="att-summary">8 eligible certified companies · Open window · Sample deadline Jan 31</p>
-    <div class="att-grid">
-      <div class="att-card"><h3>Company not started <strong>2</strong></h3><button class="company-link" data-toast="Opening Meridian Rack Co.">Meridian Rack Co. <span>→</span></button><button class="company-link" data-toast="Opening Atlas Storage Systems">Atlas Storage Systems <span>→</span></button></div>
-      <div class="att-card"><h3>Company in progress <strong>1</strong></h3><button class="company-link" data-toast="Opening Willow Industrial Storage">Willow Industrial Storage <span>→</span></button></div>
-      <div class="att-card"><h3>Officer attestation due <strong>2</strong></h3><button class="company-link" data-toast="Opening Oakridge Steel Works">Oakridge Steel Works <span>→</span></button><button class="company-link" data-toast="Opening Redstone Rack Systems">Redstone Rack Systems <span>→</span></button></div>
-      <div class="att-card"><h3>Complete <strong>3</strong></h3><button class="company-link" data-toast="Opening Fox River Storage">Fox River Storage <span>→</span></button><button class="company-link" data-toast="Opening Lakeside Rack Co.">Lakeside Rack Co. <span>→</span></button><button class="company-link" data-toast="Opening Valley Steel Systems">Valley Steel Systems <span>→</span></button></div>
-    </div>
-  </section>
-
   <section class="panel">
-    <div class="panel-head workflow-head"><div><div class="panel-title">Certification Workflow</div><div class="panel-desc">See where each company stands and open its record to take the next action.</div></div><div class="workflow-actions"><button class="pill" data-toast="Showing 3 companies ready for admin">3 Ready for Admin</button><button class="pill green" data-toast="Showing 8 certified companies">8 Certified →</button><button class="pill blue" data-toast="Opening company directory">▤ View 17 companies</button><button class="collapse" data-collapse="workflowContent" aria-label="Collapse workflow">⌃</button></div></div>
+    <div class="panel-head workflow-head"><div><div class="panel-title">Certification Workflow</div><div class="panel-desc">See where each company stands and open its record to take the next action.</div></div><div class="workflow-actions"><button class="pill" data-toast="Showing 3 companies ready for admin">3 Ready for Admin</button><button class="pill green" data-toast="Showing 8 certified companies">8 Certified →</button><button class="pill blue" data-toast="Opening company directory"><img class="ui-icon" src="../assets/a7edf70e130d7d1a.svg" alt="" aria-hidden="true"> View 17 companies</button><button class="collapse" data-collapse="workflowContent" aria-label="Collapse workflow">⌃</button></div></div>
     <div class="workflow-body" id="workflowContent">
       <div class="workflow-grid">
         <div><div class="stage-label"><b>01</b> Set Up</div><article class="stage-card"><span class="stage-count">0 companies</span><h3>New Company Setup</h3><div class="stage-meta">RMark Admin</div><div class="stage-copy">Add a company and its primary contact.</div><div class="empty">No companies in this stage</div></article></div>
@@ -67,7 +54,7 @@ button{font:inherit;cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed
       <div class="stage-label"><b>04</b> Engineering Review</div>
       <div class="workflow-grid two">
         <article class="stage-card"><span class="stage-count">0 companies</span><h3>Reviewing Engineer Details</h3><div class="stage-meta">Company submits</div><div class="stage-copy">Record who will perform the engineering review.</div><div class="empty">No companies waiting on engineer details</div></article>
-        <article class="stage-card"><span class="stage-count">2 companies</span><h3>Engineering Review Reports</h3><div class="stage-meta">Waiting on Company</div><div class="stage-copy">Submit the report before Final Review.</div><button class="company-link" data-toast="Opening Northline Rack Systems">Northline Rack Systems <span>→</span></button><button class="company-link" data-toast="Opening Ironbridge Rack Systems">Ironbridge Rack Systems <span>→</span></button></article>
+        <article class="stage-card"><span class="stage-count">2 companies</span><h3>Engineering Review Reports</h3><div class="stage-meta">Waiting on Company</div><div class="stage-copy">Submit the report before Final Review.</div><button class="company-link" data-toast="Opening Northline Rack Systems">Northline Rack Systems <span>→</span></button><button class="company-link" data-open-record="6">Ironbridge Rack Systems <span>→</span></button></article>
       </div>
       <div class="stage-label"><b>05</b> Final Review &amp; Issuance</div>
       <div class="workflow-grid two">
@@ -77,18 +64,12 @@ button{font:inherit;cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed
       <div class="footer-note">Choose a company to open its record at that step. For six or more, open the filtered company list.</div>
     </div>
   </section>
-</main>
+</div>
+
+<dialog class="app-modal" id="addCompanyModal" aria-labelledby="addCompanyTitle"><form id="addCompanyForm"><header class="app-modal-head"><div><h2 id="addCompanyTitle">Add New Company</h2><p>Enter the company details and name a Primary Contact.</p></div><button type="button" class="modal-x" data-modal-close aria-label="Close">×</button></header><div class="modal-fields"><label>Company Name *<input name="companyName" required placeholder="Enter company name"></label><label>Start Date *<input name="startDate" type="text" value="12/01/2026" required></label><label>Primary Contact Name *<input name="contactName" required placeholder="Enter full name"></label><label>Primary Contact Email *<input name="contactEmail" type="email" required placeholder="name@example.com"></label><div class="modal-upload"><b>Company Logo (Optional)</b><p>You can create the company without a logo.</p><input type="file" name="companyLogo" accept="image/*"></div></div><footer class="app-modal-actions"><button type="button" class="secondary-btn" data-modal-close>Cancel</button><button type="submit" class="primary">Create</button></footer></form></dialog></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script>
-const toast=document.getElementById('toast');let toastTimer;
-function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
-document.querySelectorAll('[data-toast]').forEach(button=>button.addEventListener('click',()=>notify(button.dataset.toast)));
-document.querySelectorAll('[data-collapse]').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.collapse);target.classList.toggle('hidden');button.textContent=target.classList.contains('hidden')?'⌄':'⌃'}));
-const annual=document.getElementById('attestationPanel');
-function setView(view){document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===view));annual.classList.toggle('hidden',view!=='annual');if(view!=='dashboard'&&view!=='annual')notify(({companies:'Company Directory is the next screen to implement.',maintenance:'Maintenance Standards is planned for a later screen.',communications:'Communications Inbox is planned for a later screen.'})[view]||'Dashboard');}
-document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
-document.getElementById('addCompany').addEventListener('click',()=>notify('Add New Company form is planned for a later screen.'));
-</script>
+<script src="../js/global.js" defer></script>
+
 </body>
 </html>
