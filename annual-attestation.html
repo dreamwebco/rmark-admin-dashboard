@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>R-Mark Certification · Annual Attestation</title>
+<link rel="stylesheet" href="./css/global.css"><link rel="stylesheet" href="./css/dashboard.css"><link rel="stylesheet" href="./css/dashboard.css"></head>
+<body><div class="app"><aside class="sidebar">
+  <div class="brand"><img src="./assets/logo.png" alt="R-Mark Certification logo"></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="./index.html" data-nav="dashboard"><span class="ico">▦</span>Dashboard</a>
+    <a href="./companies.html" data-nav="companies"><span class="ico">▤</span>Companies <span class="count">17</span></a>
+    <a href="./annual-attestation.html" data-nav="annual"><span class="ico">▦</span>Annual Attestation <span class="count">8</span></a>
+    <a href="#" data-nav="maintenance"><span class="ico">☷</span>Maintenance</a>
+    <a href="#" data-nav="communications"><span class="ico">♧</span>Communications <span class="count red">2</span></a>
+  </nav>
+  <div class="user"><div class="avatar">AD</div><div><b>Admin</b><span>Staff Portal</span></div></div>
+</aside><main class="main"><header class="page-head"><div><h1>Annual Attestation</h1><div class="sub">Track annual attestation for eligible certified companies.</div></div></header><section class="panel attestation" id="attestationPanel">
+    <div class="panel-head"><div><div class="panel-title"><span class="att-icon">▦</span>Annual Attestation</div><div class="panel-desc">Track annual attestation for eligible certified companies.</div></div><button class="link-btn" data-toast="Opening all 8 attestations">▤ View 8 attestations</button></div>
+    <p class="att-summary">8 eligible certified companies · Open window · Sample deadline Jan 31</p>
+    <div class="att-grid">
+      <div class="att-card"><h3>Company not started <strong>2</strong></h3><button class="company-link" data-toast="Opening Meridian Rack Co.">Meridian Rack Co. <span>→</span></button><button class="company-link" data-toast="Opening Atlas Storage Systems">Atlas Storage Systems <span>→</span></button></div>
+      <div class="att-card"><h3>Company in progress <strong>1</strong></h3><button class="company-link" data-toast="Opening Willow Industrial Storage">Willow Industrial Storage <span>→</span></button></div>
+      <div class="att-card"><h3>Officer attestation due <strong>2</strong></h3><button class="company-link" data-toast="Opening Oakridge Steel Works">Oakridge Steel Works <span>→</span></button><button class="company-link" data-toast="Opening Redstone Rack Systems">Redstone Rack Systems <span>→</span></button></div>
+      <div class="att-card"><h3>Complete <strong>3</strong></h3><button class="company-link" data-toast="Opening Fox River Storage">Fox River Storage <span>→</span></button><button class="company-link" data-toast="Opening Lakeside Rack Co.">Lakeside Rack Co. <span>→</span></button><button class="company-link" data-toast="Opening Valley Steel Systems">Valley Steel Systems <span>→</span></button></div>
+    </div>
+  </section></main><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script>
+const toast=document.getElementById('toast');let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);}
+document.querySelectorAll('[data-toast]').forEach(button=>button.addEventListener('click',()=>notify(button.dataset.toast)));
+document.querySelectorAll('[data-nav="maintenance"],[data-nav="communications"]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();notify(link.dataset.nav==='maintenance'?'Maintenance Standards is planned for a later screen.':'Communications Inbox is planned for a later screen.');}));
+
+</script></body></html>
