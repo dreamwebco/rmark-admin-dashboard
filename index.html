@@ -1,75 +1,38 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R-Mark Certification · Admin Dashboard</title>
-<link rel="stylesheet" href="./css/global.css">
-<link rel="stylesheet" href="./css/dashboard.css">
-<link rel="stylesheet" href="./css/company.css">
-<link rel="stylesheet" href="./css/new-pages.css">
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R-Mark Certification · Developer Index</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#252525;background:#f6f4f1}body{margin:0;padding:48px 24px}main{max-width:960px;margin:auto}h1{margin:0 0 8px;font-size:30px}.intro{color:#666;margin:0 0 28px}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}section{background:#fff;border:1px solid #e7e2dc;border-radius:12px;padding:22px}h2{font-size:19px;margin:0 0 14px}ul{padding-left:20px;margin:0}li{margin:9px 0}a{color:#285b87;text-decoration:none}a:hover{text-decoration:underline}.note{font-size:13px;color:#777;margin-top:26px}
+</style>
 </head>
-<body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><img src="./assets/logo.png" alt="R-Mark Certification logo"></div>
-  <div class="nav-label">WORKSPACE</div>
-  <nav class="nav" aria-label="Main navigation">
-    <a class="active" href="./index.html"><span class="ico">▦</span>Dashboard</a>
-    <a href="./companies.html"><span class="ico">▤</span>Companies <span class="count">17</span></a>
-    <a href="./annual-attestation.html"><span class="ico">▦</span>Annual Attestation <span class="count">8</span></a>
-    <a href="./maintenance.html"><span class="ico">☷</span>Maintenance</a>
-    <a href="./communications.html"><span class="ico">♧</span>Communications <span class="count red">2</span></a>
-  </nav>
-  <div class="user"><div class="avatar">AD</div><div><b>Admin</b><span>Staff Portal</span></div></div>
-</aside>
-<main class="main">
-<div id="dashboardView">
-<header class="page-head">
-    <div><h1>Dashboard</h1><div class="sub">See what needs your attention and pick up the next step.</div></div>
-    <button class="primary" id="addCompany"><img class="ui-icon ui-icon-light" src="./assets/e308a7d32316df3d.svg" alt="" aria-hidden="true"> &nbsp;Add New Company</button>
-  </header>
-
-  <section class="panel follow-panel">
-    <div class="follow-top"><div><strong>Open Follow-Ups</strong><div class="panel-desc">Unanswered questions and overdue requests across all stages.</div></div><div style="display:flex;align-items:center;gap:12px"><span class="eyebrow">2 OPEN FOLLOW-UPS</span><button class="collapse" data-collapse="followContent" aria-label="Collapse follow-ups">⌃</button></div></div>
-    <div id="followContent">
-      <div class="table-wrap"><table class="follow-table">
-        <thead><tr><th>TYPE / COMPANY</th><th>QUESTION OR REQUEST</th><th>ASKED BY</th><th>NEXT ACTION</th><th>WAITING</th><th></th></tr></thead>
-        <tbody>
-          <tr class="follow-row"><td data-label="Type / Company"><span class="type">More Information</span><span class="company">Summit Storage Works · Prepare &amp; Submit</span></td><td data-label="Question or request"><b>Can we use the prior QED credential?</b></td><td data-label="Asked by">Company → Admin</td><td data-label="Next action">Admin to reply</td><td data-label="Waiting">1 day</td><td data-label="Action"><button class="link-btn" data-toast="Opening Summit Storage Works conversation">Open thread →</button></td></tr>
-          <tr class="follow-row"><td data-label="Type / Company"><span class="type">More Information</span><span class="company">Northline Rack Systems · Engineering Review</span></td><td data-label="Question or request"><b>Please send the signed engineer letter.</b></td><td data-label="Asked by">Admin → Company</td><td data-label="Next action">Company reply overdue</td><td data-label="Waiting" style="color:#a84420;font-weight:700">2 days</td><td data-label="Action"><button class="link-btn" data-toast="Opening Northline Rack Systems conversation">Open thread →</button></td></tr>
-        </tbody></table><div class="routine">Routine emails stay in the company’s Communications history.</div></div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head workflow-head"><div><div class="panel-title">Certification Workflow</div><div class="panel-desc">See where each company stands and open its record to take the next action.</div></div><div class="workflow-actions"><button class="pill" data-toast="Showing 3 companies ready for admin">3 Ready for Admin</button><button class="pill green" data-toast="Showing 8 certified companies">8 Certified →</button><button class="pill blue" data-toast="Opening company directory"><img class="ui-icon" src="./assets/a7edf70e130d7d1a.svg" alt="" aria-hidden="true"> View 17 companies</button><button class="collapse" data-collapse="workflowContent" aria-label="Collapse workflow">⌃</button></div></div>
-    <div class="workflow-body" id="workflowContent">
-      <div class="workflow-grid">
-        <div><div class="stage-label"><b>01</b> Set Up</div><article class="stage-card"><span class="stage-count">0 companies</span><h3>New Company Setup</h3><div class="stage-meta">RMark Admin</div><div class="stage-copy">Add a company and its primary contact.</div><div class="empty">No companies in this stage</div></article></div>
-        <div><div class="stage-label"><b>02</b> Application</div><article class="stage-card"><span class="stage-count">2 companies</span><h3>Prepare Materials</h3><div class="stage-meta" style="color:#9c4929;font-weight:700">Waiting on Company</div><div class="stage-copy">Application, QED, and documentation evidence.</div><button class="company-link" data-toast="Opening Pioneer Materials Handling">Pioneer Materials Handling <small>Waiting on Company　→</small></button><button class="company-link" data-toast="Opening Clearspan Rack Systems">Clearspan Rack Systems <small>Not submitted　→</small></button></article></div>
-        <div><div class="stage-label"><b>03</b> Officer Confirmation</div><article class="stage-card"><span class="stage-count">1 company</span><h3>Awaiting Officer Confirmation</h3><div class="stage-meta">Assigned Corporate Officer</div><div class="stage-copy">One confirmation for all submitted materials.</div><button class="company-link" data-toast="Opening Keystone Storage Design">Keystone Storage Design <span>→</span></button></article></div>
-      </div>
-      <div class="stage-label"><b>04</b> Engineering Review</div>
-      <div class="workflow-grid two">
-        <article class="stage-card"><span class="stage-count">0 companies</span><h3>Reviewing Engineer Details</h3><div class="stage-meta">Company submits</div><div class="stage-copy">Record who will perform the engineering review.</div><div class="empty">No companies waiting on engineer details</div></article>
-        <article class="stage-card"><span class="stage-count">2 companies</span><h3>Engineering Review Reports</h3><div class="stage-meta">Waiting on Company</div><div class="stage-copy">Submit the report before Final Review.</div><button class="company-link" data-toast="Opening Northline Rack Systems">Northline Rack Systems <span>→</span></button><button class="company-link" data-open-record="6">Ironbridge Rack Systems <span>→</span></button></article>
-      </div>
-      <div class="stage-label"><b>05</b> Final Review &amp; Issuance</div>
-      <div class="workflow-grid two">
-        <article class="stage-card"><span class="stage-count">2 companies</span><h3>Final Review</h3><div class="stage-meta" style="color:#9c4929;font-weight:700">2 Ready for Admin</div><div class="stage-copy">Track Facility Inspection and prepare the final documents.</div><button class="company-link" data-toast="Opening Crestline Storage Co.">Crestline Storage Co. <small>Inspection Scheduled　→</small></button><button class="company-link" data-toast="Opening Stonefield Rack &amp; Rail">Stonefield Rack &amp; Rail <small>Inspection Not Scheduled　→</small></button></article>
-        <article class="stage-card"><span class="stage-count">1 company</span><h3>Upload Certification</h3><div class="stage-meta" style="color:#9c4929;font-weight:700">1 Ready for Admin</div><div class="stage-copy">Signed License Agreement.pdf · Certification documents still needed</div><button class="company-link" data-toast="Opening Harbor Steel Systems">Harbor Steel Systems <small>Upload documents　→</small></button></article>
-      </div>
-      <div class="footer-note">Choose a company to open its record at that step. For six or more, open the filtered company list.</div>
-    </div>
-  </section>
+<body><main>
+<h1>R-Mark Certification — Developer Index</h1>
+<p class="intro">Quick access to the Admin and Company portal pages. Shared CSS, JavaScript and assets remain in the root folders.</p>
+<div class="groups">
+<section><h2>Admin pages</h2><ul>
+        <li><a href="./admin/annual-attestation.html">Annual Attestation</a></li>
+        <li><a href="./admin/application-draft.html">Application Draft</a></li>
+        <li><a href="./admin/certification-issued.html">Certification Issued</a></li>
+        <li><a href="./admin/communications-summit-qed-question.html">Summit QED Credential Question</a></li>
+        <li><a href="./admin/communications.html">Communications</a></li>
+        <li><a href="./admin/companies.html">Companies</a></li>
+        <li><a href="./admin/company-setup.html">Company Setup</a></li>
+        <li><a href="./admin/documentation-package.html">Documentation Package</a></li>
+        <li><a href="./admin/engineering-report-pending.html">Engineering Report Pending</a></li>
+        <li><a href="./admin/engineering-report-preview.html">Engineering Report Preview</a></li>
+        <li><a href="./admin/engineering-review.html">Engineering Review</a></li>
+        <li><a href="./admin/final-review-license-agreement-pending.html">License Agreement Pending</a></li>
+        <li><a href="./admin/final-review-report-uploaded.html">Final Review — Report Uploaded</a></li>
+        <li><a href="./admin/general-application.html">General Application</a></li>
+        <li><a href="./admin/maintenance.html">Maintenance</a></li>
+        <li><a href="./admin/northline-engineering-review-open.html">Northline Review — Open Comments</a></li>
+        <li><a href="./admin/northline-engineering-review-resolved.html">Northline Review — Resolved Comments</a></li>
+        <li><a href="./admin/officer-confirmation.html">Officer Confirmation</a></li>
+        <li><a href="./admin/submitted-application.html">Submitted Application</a></li>
+</ul></section>
+<section><h2>Company pages</h2><p>Company portal pages will be added here as they are built.</p><a href="./company/index.html">Open Company folder</a></section>
 </div>
-
-<dialog class="app-modal" id="addCompanyModal" aria-labelledby="addCompanyTitle"><form id="addCompanyForm"><header class="app-modal-head"><div><h2 id="addCompanyTitle">Add New Company</h2><p>Enter the company details and name a Primary Contact.</p></div><button type="button" class="modal-x" data-modal-close aria-label="Close">×</button></header><div class="modal-fields"><label>Company Name *<input name="companyName" required placeholder="Enter company name"></label><label>Start Date *<input name="startDate" type="text" value="12/01/2026" required></label><label>Primary Contact Name *<input name="contactName" required placeholder="Enter full name"></label><label>Primary Contact Email *<input name="contactEmail" type="email" required placeholder="name@example.com"></label><div class="modal-upload"><b>Company Logo (Optional)</b><p>You can create the company without a logo.</p><input type="file" name="companyLogo" accept="image/*"></div></div><footer class="app-modal-actions"><button type="button" class="secondary-btn" data-modal-close>Cancel</button><button type="submit" class="primary">Create</button></footer></form></dialog></main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-</div>
-<script src="./js/global.js" defer></script>
-
-</body>
-</html>
+<p class="note">Developer navigation only. This page is the project entry point and does not alter either portal's interface.</p>
+</main></body></html>
