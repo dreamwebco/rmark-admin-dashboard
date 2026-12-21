@@ -837,8 +837,8 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
  document.querySelectorAll("[data-company-placeholder]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();notify(el.dataset.companyPlaceholder+" will be implemented in the next Company screens.");}));
  document.querySelectorAll("[data-company-toast]").forEach(el=>el.addEventListener("click",()=>notify(el.dataset.companyToast)));
  if(page!=="application")return;
- document.querySelectorAll(".application-toggle:not(.static-toggle)").forEach(toggle=>toggle.addEventListener("click",()=>{
-  const section=toggle.closest(".application-section"),content=section?.querySelector(".application-content");if(!content)return;
+ document.querySelectorAll(".company-application-section > .application-toggle:not(.static-toggle)").forEach(toggle=>toggle.addEventListener("click",()=>{
+  const section=toggle.closest(".company-application-section"),content=section?.querySelector(".application-content");if(!content)return;
   const opening=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(opening));section.classList.toggle("open",opening);content.hidden=!opening;const icon=toggle.querySelector("i");if(icon)icon.textContent=opening?"⌃":"⌄";
  }));
  const addEntry=(buttonId,hostId,className,title,fields,actionLabel)=>{
