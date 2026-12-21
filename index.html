@@ -133,6 +133,32 @@ body{font-size:16px;line-height:1.5}
  .brand img{max-height:52px;max-width:170px}
 }
 
+
+/* Responsive follow-up cards: retain the table on desktop, remove sideways scrolling on tablet/mobile */
+@media(max-width:1000px){
+ .table-wrap{overflow:visible;padding:0 14px 12px}
+ .follow-table{width:100%;min-width:0;border-collapse:separate;border-spacing:0 10px}
+ .follow-table thead{display:none}
+ .follow-table tbody{display:grid;grid-template-columns:1fr;gap:10px}
+ .follow-table .follow-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px #2c1b1008}
+ .follow-table .follow-row td{display:block;min-width:0;padding:8px 2px;border-top:1px solid #f0e9e2;overflow-wrap:anywhere;font-size:13px}
+ .follow-table .follow-row td:first-child,.follow-table .follow-row td:nth-child(2){border-top:0}
+ .follow-table .follow-row td::before{content:attr(data-label);display:block;color:#81766e;font-size:10px;font-weight:750;letter-spacing:.035em;text-transform:uppercase;margin-bottom:4px}
+ .follow-table .follow-row td:first-child .type{font-size:13px}
+ .follow-table .follow-row td:first-child .company{font-size:12px;line-height:1.4;margin-top:3px}
+ .follow-table .follow-row td:last-child{grid-column:1/-1}
+ .follow-table .follow-row td:last-child .link-btn{font-size:13px;padding:9px 13px;white-space:normal}
+ .routine{margin-top:2px}
+}
+@media(max-width:520px){
+ .follow-table .follow-row{grid-template-columns:1fr;padding:9px 11px}
+ .follow-table .follow-row td{padding:7px 2px}
+ .follow-table .follow-row td:nth-child(2){border-top:1px solid #f0e9e2}
+ .follow-table .follow-row td:last-child{grid-column:auto}
+ .follow-top{align-items:flex-start;gap:8px}
+ .follow-top .eyebrow{font-size:9px;text-align:right}
+}
+
 </style>
 </head>
 <body>
@@ -161,8 +187,8 @@ body{font-size:16px;line-height:1.5}
       <div class="table-wrap"><table class="follow-table">
         <thead><tr><th>TYPE / COMPANY</th><th>QUESTION OR REQUEST</th><th>ASKED BY</th><th>NEXT ACTION</th><th>WAITING</th><th></th></tr></thead>
         <tbody>
-          <tr><td><span class="type">More Information</span><span class="company">Summit Storage Works · Prepare &amp; Submit</span></td><td><b>Can we use the prior QED credential?</b></td><td>Company → Admin</td><td>Admin to reply</td><td>1 day</td><td><button class="link-btn" data-toast="Opening Summit Storage Works conversation">Open thread →</button></td></tr>
-          <tr><td><span class="type">More Information</span><span class="company">Northline Rack Systems · Engineering Review</span></td><td><b>Please send the signed engineer letter.</b></td><td>Admin → Company</td><td>Company reply overdue</td><td style="color:#a84420;font-weight:700">2 days</td><td><button class="link-btn" data-toast="Opening Northline Rack Systems conversation">Open thread →</button></td></tr>
+          <tr class="follow-row"><td data-label="Type / Company"><span class="type">More Information</span><span class="company">Summit Storage Works · Prepare &amp; Submit</span></td><td data-label="Question or request"><b>Can we use the prior QED credential?</b></td><td data-label="Asked by">Company → Admin</td><td data-label="Next action">Admin to reply</td><td data-label="Waiting">1 day</td><td data-label="Action"><button class="link-btn" data-toast="Opening Summit Storage Works conversation">Open thread →</button></td></tr>
+          <tr class="follow-row"><td data-label="Type / Company"><span class="type">More Information</span><span class="company">Northline Rack Systems · Engineering Review</span></td><td data-label="Question or request"><b>Please send the signed engineer letter.</b></td><td data-label="Asked by">Admin → Company</td><td data-label="Next action">Company reply overdue</td><td data-label="Waiting" style="color:#a84420;font-weight:700">2 days</td><td data-label="Action"><button class="link-btn" data-toast="Opening Northline Rack Systems conversation">Open thread →</button></td></tr>
         </tbody></table><div class="routine">Routine emails stay in the company’s Communications history.</div></div>
     </div>
   </section>
