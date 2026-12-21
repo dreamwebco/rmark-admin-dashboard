@@ -45,4 +45,5 @@ document.getElementById("submitPrimaryAttestation")?.addEventListener("click",()
   notify("Annual attestation submitted. Waiting for Corporate Officer confirmation.");
   window.location.search="?state=waiting";
 });
-\n})();
+
+})();
