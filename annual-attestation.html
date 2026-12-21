@@ -22,10 +22,4 @@
       <div class="att-card"><h3>Complete <strong>3</strong></h3><button class="company-link" data-toast="Opening Fox River Storage">Fox River Storage <span>→</span></button><button class="company-link" data-toast="Opening Lakeside Rack Co.">Lakeside Rack Co. <span>→</span></button><button class="company-link" data-toast="Opening Valley Steel Systems">Valley Steel Systems <span>→</span></button></div>
     </div>
   </section></main><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
-<script>
-const toast=document.getElementById('toast');let toastTimer;
-function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);}
-document.querySelectorAll('[data-toast]').forEach(button=>button.addEventListener('click',()=>notify(button.dataset.toast)));
-document.querySelectorAll('[data-nav="maintenance"],[data-nav="communications"]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();notify(link.dataset.nav==='maintenance'?'Maintenance Standards is planned for a later screen.':'Communications Inbox is planned for a later screen.');}));
-
-</script></body></html>
+<script src="./js/annual-attestation.js" defer></script></body></html>
