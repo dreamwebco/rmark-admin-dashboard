@@ -541,3 +541,28 @@ body[data-company-page="manage-qeds"] .company-page-head p,body[data-company-pag
 .qed-add-modal .qed-new-qualifications .qed-check{min-height:0}
 .stakeholder-modal-trigger{display:inline-flex;align-items:center;justify-content:center;min-width:100px;padding:7px 12px;border:1px solid #e7ded5;border-radius:5px;background:#fff;color:#984a2c;font-size:14px;font-weight:700;cursor:pointer}
 @media(max-width:650px){.qed-modal{width:calc(100vw - 18px);max-height:calc(100vh - 18px)}.qed-modal-shell{padding:12px}.qed-modal-head h2{font-size:20px}.qed-modal .qed-section-head{align-items:flex-start;flex-direction:column}.qed-modal .qed-fields-grid{grid-template-columns:1fr 1fr}.qed-modal .qed-form-actions{flex-wrap:wrap}}
+
+
+/* ===== COMPANY CTA BUTTONS — USE THE SHARED R-MARK BRAND CTA COLOR =====
+   The PDF uses the rust/red primary CTA treatment, not green.
+   Reuse the shared global color tokens; keep secondary actions outlined. */
+.company-portal .company-primary {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+.company-portal .company-primary:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+}
+.company-portal .qed-form-actions .company-secondary#saveQed,
+.company-portal .qed-form-actions .company-secondary#saveNewQed {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+.company-portal .qed-form-actions .company-secondary#saveQed:hover,
+.company-portal .qed-form-actions .company-secondary#saveNewQed:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+}
