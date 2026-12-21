@@ -1,3 +1,47 @@
+/* ===== MODAL EVENT DELEGATION (EARLY BINDING) =====
+   Capture clicks before legacy page handlers so modal triggers cannot be
+   swallowed by navigation or accordion listeners. */
+(() => {
+  "use strict";
+  document.addEventListener("click", (event) => {
+    const close = event.target.closest("[data-modal-close]");
+    if (close) {
+      const dialog = close.closest("dialog");
+      if (dialog?.open) dialog.close();
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+
+    const edit = event.target.closest("[data-edit-standard]");
+    const trigger = event.target.closest("[data-modal-open]");
+    const addCompany = event.target.closest("#addCompany");
+    let dialog = null;
+
+    if (edit) {
+      dialog = document.getElementById("editStandardModal");
+      const row = edit.closest("tr");
+      const fields = dialog?.querySelectorAll("input");
+      if (fields?.[0]) fields[0].value = row?.children[1]?.textContent.trim() || "";
+      if (fields?.[1]) fields[1].value = row?.children[2]?.textContent.trim() || "";
+    } else if (trigger) {
+      dialog = document.getElementById(trigger.dataset.modalOpen);
+    } else if (addCompany) {
+      dialog = document.getElementById("addCompanyModal");
+    }
+
+    if (!dialog) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+      dialog.style.display = "block";
+    }
+  }, true);
+})();
+
 /* R-MARK ADMIN DASHBOARD — SHARED SITE SCRIPT
    Page-specific sections are grouped and documented below. */
 
@@ -237,8 +281,14 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
     });
   });
 
-  document.getElementById("addCompany")?.addEventListener("click", () => {
-    window.location.href = "./companies.html";
+  document.getElementById("addCompany")?.addEventListener("click", (event) => {
+    const modal = document.getElementById("addCompanyModal");
+    if (modal?.showModal) {
+      event.preventDefault();
+      modal.showModal();
+    } else {
+      window.location.href = "./companies.html";
+    }
   });
 
   document.querySelectorAll('[data-open-record="6"]').forEach((button) => {
