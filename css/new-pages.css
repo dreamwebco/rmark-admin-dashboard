@@ -243,3 +243,31 @@ dialog.app-modal::backdrop { background: rgba(0,0,0,.44); }
  .document-modal { min-height:0; }
  .document-sheet { min-height:300px; padding:16px; }
 }
+
+
+/* Wide form dialogs in the PDF are presented as spacious full-width sheets. */
+#addCompanyModal {
+  width: min(1024px, calc(100vw - 32px));
+  max-width: 1024px;
+  padding: 40px 48px;
+}
+#addCompanyModal .app-modal-head h2 { font-size: 34px; }
+#addCompanyModal .app-modal-head p { font-size: 18px; }
+#addCompanyModal .modal-fields { gap: 16px; }
+#addCompanyModal .modal-fields input:not([type=file]) { min-height: 52px; font-size: 17px; }
+#addCompanyModal .modal-upload { padding: 16px 20px; }
+.standard-modal {
+  width: min(1024px, calc(100vw - 32px)) !important;
+  max-width: 1024px !important;
+  padding: 38px !important;
+}
+.standard-modal .app-modal-head h2,
+.standard-modal h2 { font-size: 34px; }
+.standard-modal .modal-fields { gap: 18px; }
+.standard-modal .modal-fields input { min-height: 66px; font-size: 17px; }
+.standard-modal .app-modal-actions button { min-width: 145px; min-height: 60px; font-size: 17px; }
+@media(max-width:650px) {
+  #addCompanyModal,.standard-modal { padding:22px 16px !important; }
+  #addCompanyModal .app-modal-head h2,.standard-modal .app-modal-head h2,.standard-modal h2 { font-size:24px; }
+  .standard-modal .app-modal-actions button { min-height:44px; }
+}
