@@ -237,7 +237,7 @@ body{font-size:16px;line-height:1.5}
 /* Use the supplied brand assets to match the Figma sidebar */
 .sidebar{
  background-color:#241811;
- background-image:linear-gradient(180deg,rgba(35,21,14,.34),rgba(28,19,14,.48)),url("./sidebarbg.png");
+ background-image:linear-gradient(180deg,rgba(35,21,14,.34),rgba(28,19,14,.48)),url("../assets/sidebarbg.png");
  background-size:cover;
  background-position:center;
  background-repeat:no-repeat;
