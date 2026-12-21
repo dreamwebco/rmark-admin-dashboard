@@ -612,6 +612,6 @@ body[data-company-page="manage-qeds"] .company-page-head p,body[data-company-pag
 .qed-file-note button,.integrity-upload button,.integrity-preview-links button {
   display:inline-flex;align-items:center;justify-content:center;margin:6px 0 0;padding:6px 10px;
   border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--rust);
-  font:700 12px/1.2 inherit;cursor:pointer;
+  font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;
 }
 .integrity-upload button{margin-left:7px}
