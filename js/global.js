@@ -498,3 +498,71 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
     button.addEventListener("click", () => notify(button.dataset.toast));
   });
 })();
+
+
+/* PDF page 23 — Engineering Review submitted-application accordions.
+   This page is a standalone record view, not one of the numbered workflow
+   screens, so its accordions are initialized independently here.
+*/
+(() => {
+  const page = document.body.dataset.page;
+  if (page !== "23") return;
+
+  const panelContent = {
+    "General Application": [
+      ["Company", "Ironbridge Rack Systems"],
+      ["Country", "United States"],
+      ["Street Address", "Sample facility address"],
+      ["Primary Contact", "Avery Chen · avery.chen@example.com"]
+    ],
+    "Corporate Officer & Manufacturing Locations": [
+      ["Corporate Officer", "Morgan Lee · morgan.lee@example.com"],
+      ["Manufacturing Locations", "Main plant · 1 location submitted"]
+    ],
+    "Qualified Engineering Delegate": [
+      ["Qualified Engineering Delegate", "Taylor Brooks"],
+      ["Credential", "Submitted for review"]
+    ],
+    "Product / Model & Standard": [
+      ["Product / Model", "Rack system"],
+      ["Applicable Standard", "MH16.1 · Structural"]
+    ],
+    "Documentation Package": [
+      ["Uploaded Documents", "3 files uploaded"],
+      ["Status", "Submitted"]
+    ]
+  };
+
+  document.querySelectorAll(".application-section > button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const section = button.closest(".application-section");
+      const wasOpen = section.classList.contains("open");
+      document.querySelectorAll(".application-section.open").forEach((openSection) => {
+        openSection.classList.remove("open");
+        openSection.querySelector("button")?.setAttribute("aria-expanded", "false");
+        const indicator = openSection.querySelector("em");
+        if (indicator) indicator.textContent = "+";
+        openSection.querySelector(".section-content")?.remove();
+      });
+      if (wasOpen) return;
+
+      section.classList.add("open");
+      button.setAttribute("aria-expanded", "true");
+      const indicator = button.querySelector("em");
+      if (indicator) indicator.textContent = "−";
+      const content = document.createElement("div");
+      content.className = "section-content";
+      (panelContent[button.querySelector("b")?.textContent.trim()] || []).forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "detail-row";
+        const strong = document.createElement("strong");
+        strong.textContent = label;
+        const span = document.createElement("span");
+        span.textContent = value;
+        row.append(strong, span);
+        content.append(row);
+      });
+      section.append(content);
+    });
+  });
+})();
