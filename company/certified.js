@@ -33,4 +33,16 @@ document.getElementById("officerForm").addEventListener("submit",e=>{e.preventDe
 document.getElementById("engineerForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("engineerModal").close();notify("Reviewing Engineer submitted in this prototype.");});
 document.getElementById("saveEngineer").addEventListener("click",()=>{document.getElementById("engineerModal").close();notify("Reviewing Engineer details saved in this prototype.");});
 document.querySelectorAll("[data-company-placeholder]").forEach(b=>b.addEventListener("click",()=>notify(b.dataset.companyPlaceholder+" interaction is coming in a later page.")));
-})();
+
+/* Annual Attestation review modal — PDF pages 25–26. */
+const attestationDialog=document.getElementById("attestationReviewModal");
+document.querySelectorAll("[data-close-attestation]").forEach(button=>button.addEventListener("click",()=>attestationDialog?.close()));
+attestationDialog?.addEventListener("click",event=>{if(event.target===attestationDialog)attestationDialog.close();});
+document.getElementById("submitPrimaryAttestation")?.addEventListener("click",()=>{
+  const confirmation=document.getElementById("primaryAttestationConfirm");
+  if(!confirmation?.checked){confirmation?.focus();notify("Please confirm the attestation statement before submitting.");return;}
+  attestationDialog?.close();
+  notify("Annual attestation submitted. Waiting for Corporate Officer confirmation.");
+  window.location.search="?state=waiting";
+});
+\n})();
