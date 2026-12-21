@@ -22,7 +22,9 @@
   <div class="user"><div class="avatar">AD</div><div><b>Admin</b><span>Staff Portal</span></div></div>
 </aside>
 <main class="main">
-  <header class="page-head">
+  <link rel="stylesheet" href="./css/company.css">
+<div id="dashboardView">
+<header class="page-head">
     <div><h1>Dashboard</h1><div class="sub">See what needs your attention and pick up the next step.</div></div>
     <button class="primary" id="addCompany">＋ &nbsp;Add New Company</button>
   </header>
@@ -71,6 +73,37 @@
       <div class="footer-note">Choose a company to open its record at that step. For six or more, open the filtered company list.</div>
     </div>
   </section>
+</div>
+
+<section class="companies-view hidden" id="companiesView" aria-labelledby="companiesTitle">
+  <header class="companies-page-head">
+    <div><h1 id="companiesTitle">Companies</h1><p>Find and open a company record at any certification stage.</p></div>
+  </header>
+  <section class="panel company-directory">
+    <div class="directory-head">
+      <div><div class="directory-title">Company Directory <span class="directory-count">17</span></div><p>Browse all 17 companies, including those with no open staff action.</p></div>
+      <div class="directory-actions"><button class="secondary-btn" id="exportCompanies">⇩ &nbsp;Export</button><button class="primary" id="addNewCompany">＋ &nbsp;Add New Company</button></div>
+    </div>
+    <div class="directory-toolbar">
+      <label class="company-search"><span aria-hidden="true">⌕</span><input id="companySearch" type="search" placeholder="Search by company, contact or email" aria-label="Search companies"></label>
+      <button class="secondary-btn" id="toggleCompanyFilters" aria-expanded="false">☷ &nbsp;Filters</button>
+      <div class="filter-controls hidden" id="companyFilters">
+        <label>Status <select id="companyStatus"><option value="">All statuses</option><option>New Company</option><option>Engineering Review</option><option>Prepare &amp; Submit</option><option>Final Review &amp; Issuance</option></select></label>
+        <button class="text-action" id="clearCompanyFilters">Clear filters</button>
+      </div>
+    </div>
+    <div class="company-table-wrap"><table class="company-table">
+      <thead><tr><th>Company ↕</th><th>Primary Contact</th><th>Status ↕</th><th>Last Attestation</th><th>Last Log On ↕</th><th>Actions</th></tr></thead>
+      <tbody id="companyRows">
+        <tr data-company="Ironbridge Rack Systems" data-contact="Avery Chen avery.chen@example.com" data-status="New Company"><td data-label="Company"><strong>Ironbridge Rack Systems</strong></td><td data-label="Primary Contact">Avery Chen<small>avery.chen@example.com</small></td><td data-label="Status"><span class="company-status">New Company</span></td><td data-label="Last Attestation">Not applicable</td><td data-label="Last Log On">Not recorded</td><td data-label="Actions"><button class="row-menu" data-company-open="Ironbridge Rack Systems" aria-label="Open Ironbridge Rack Systems actions">•••</button></td></tr>
+        <tr data-company="Northline Rack Systems" data-contact="Sample contact contact@example.com" data-status="Engineering Review"><td data-label="Company"><strong>Northline Rack Systems</strong></td><td data-label="Primary Contact">Sample contact<small>contact@example.com</small></td><td data-label="Status"><span class="company-status">Engineering Review</span></td><td data-label="Last Attestation">Not yet attested</td><td data-label="Last Log On">Dec 4 · 9:02 AM ET</td><td data-label="Actions"><button class="row-menu" data-company-open="Northline Rack Systems" aria-label="Open Northline Rack Systems actions">•••</button></td></tr>
+        <tr data-company="Summit Storage Works" data-contact="Sample contact contact@example.com" data-status="Prepare &amp; Submit"><td data-label="Company"><strong>Summit Storage Works</strong></td><td data-label="Primary Contact">Sample contact<small>contact@example.com</small></td><td data-label="Status"><span class="company-status">Prepare &amp; Submit</span></td><td data-label="Last Attestation">Not yet attested</td><td data-label="Last Log On">Dec 3, 2026</td><td data-label="Actions"><button class="row-menu" data-company-open="Summit Storage Works" aria-label="Open Summit Storage Works actions">•••</button></td></tr>
+        <tr data-company="Harbor Steel Systems" data-contact="Sample contact contact@example.com" data-status="Final Review &amp; Issuance"><td data-label="Company"><strong>Harbor Steel Systems</strong></td><td data-label="Primary Contact">Sample contact<small>contact@example.com</small></td><td data-label="Status"><span class="company-status">Final Review &amp; Issuance</span></td><td data-label="Last Attestation">Not yet attested</td><td data-label="Last Log On">Dec 2, 2026</td><td data-label="Actions"><button class="row-menu" data-company-open="Harbor Steel Systems" aria-label="Open Harbor Steel Systems actions">•••</button></td></tr>
+      </tbody>
+    </table><div class="no-company-results hidden" id="noCompanyResults">No companies match your search.</div></div>
+    <div class="directory-foot" id="companyResultCount">4 sample rows shown · 17 companies in this example</div>
+  </section>
+</section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -80,9 +113,24 @@ function notify(message){toast.textContent=message;toast.classList.add('show');c
 document.querySelectorAll('[data-toast]').forEach(button=>button.addEventListener('click',()=>notify(button.dataset.toast)));
 document.querySelectorAll('[data-collapse]').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.collapse);target.classList.toggle('hidden');button.textContent=target.classList.contains('hidden')?'⌄':'⌃'}));
 const annual=document.getElementById('attestationPanel');
-function setView(view){document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===view));annual.classList.toggle('hidden',view!=='annual');if(view!=='dashboard'&&view!=='annual')notify(({companies:'Company Directory is the next screen to implement.',maintenance:'Maintenance Standards is planned for a later screen.',communications:'Communications Inbox is planned for a later screen.'})[view]||'Dashboard');}
+function setView(view){
+  document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
+  document.getElementById('dashboardView').classList.toggle('hidden',view!=='dashboard'&&view!=='annual');
+  document.getElementById('companiesView').classList.toggle('hidden',view!=='companies');
+  annual.classList.toggle('hidden',view!=='annual');
+  if(view==='maintenance')notify('Maintenance Standards is planned for a later screen.');
+  if(view==='communications')notify('Communications Inbox is planned for a later screen.');
+}
 document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
-document.getElementById('addCompany').addEventListener('click',()=>notify('Add New Company form is planned for a later screen.'));
+document.getElementById('addCompany').addEventListener('click',()=>{setView('companies');notify('Use Add New Company to begin a new company record.')});
+document.getElementById('addNewCompany').addEventListener('click',()=>notify('The Add New Company form will be built as its own screen.'));
+document.getElementById('toggleCompanyFilters').addEventListener('click',()=>{const box=document.getElementById('companyFilters');box.classList.toggle('hidden');document.getElementById('toggleCompanyFilters').setAttribute('aria-expanded',String(!box.classList.contains('hidden')))});
+const search=document.getElementById('companySearch'),status=document.getElementById('companyStatus'),rows=[...document.querySelectorAll('#companyRows tr')];
+function filterCompanies(){const q=search.value.trim().toLowerCase();let visible=0;rows.forEach(row=>{const matchesText=(row.dataset.company+' '+row.dataset.contact).toLowerCase().includes(q);const matchesStatus=!status.value||row.dataset.status===status.value;const show=matchesText&&matchesStatus;row.classList.toggle('hidden',!show);if(show)visible++});document.getElementById('noCompanyResults').classList.toggle('hidden',visible!==0);document.getElementById('companyResultCount').textContent=visible+' sample rows shown · 17 companies in this example'}
+search.addEventListener('input',filterCompanies);status.addEventListener('change',filterCompanies);
+document.getElementById('clearCompanyFilters').addEventListener('click',()=>{search.value='';status.value='';filterCompanies()});
+document.querySelectorAll('[data-company-open]').forEach(button=>button.addEventListener('click',()=>notify('Opening '+button.dataset.companyOpen+' company record.')));
+document.getElementById('exportCompanies').addEventListener('click',()=>{const visible=rows.filter(row=>!row.classList.contains('hidden'));const csv=[['Company','Primary Contact','Email','Status','Last Attestation','Last Log On'],...visible.map(row=>[row.dataset.company,row.children[1].childNodes[0].textContent.trim(),row.children[1].querySelector('small').textContent,row.dataset.status,row.children[3].textContent.trim(),row.children[4].textContent.trim()])].map(line=>line.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='r-mark-company-directory.csv';a.click();URL.revokeObjectURL(url);notify('Company directory exported.')});
 </script>
 </body>
 </html>
