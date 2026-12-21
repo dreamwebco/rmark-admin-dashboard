@@ -161,9 +161,9 @@ body:has(.standards-card) .standard-expanded .nested-table {
   font-size: 11px;
 }
 body:has(.standards-card) .standard-expanded .nested-table col:nth-child(1) { width: 24%; }
-body:has(.standards-card) .standard-expanded .nested-table col:nth-child(2) { width: 20%; }
-body:has(.standards-card) .standard-expanded .nested-table col:nth-child(3) { width: 30%; }
-body:has(.standards-card) .standard-expanded .nested-table col:nth-child(4) { width: 26%; }
+body:has(.standards-card) .standard-expanded .nested-table col:nth-child(2) { width: 19.7%; }
+body:has(.standards-card) .standard-expanded .nested-table col:nth-child(3) { width: 29.3%; }
+body:has(.standards-card) .standard-expanded .nested-table col:nth-child(4) { width: 27%; }
 body:has(.standards-card) .standard-expanded .nested-table th {
   padding: 12px 14px 9px;
   background: #f1eee8;
@@ -176,7 +176,7 @@ body:has(.standards-card) .standard-expanded .nested-table th {
   border: 0;
 }
 body:has(.standards-card) .standard-expanded .nested-table td {
-  padding: 9px 14px 10px;
+  padding: 10.5px 14px;
   background: #f1eee8;
   color: #514941;
   font-size: 11px;
