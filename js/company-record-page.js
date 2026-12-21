@@ -39,8 +39,8 @@ if(['pending','uploaded','preview'].includes(x.kind))cards='<section class="reco
 $('recordMainContent').innerHTML=cards;
 $('inspectionCard').classList.toggle('hidden',n<10);
 $('progressStages').querySelectorAll('div').forEach((el,i)=>{el.classList.toggle('complete',i<x.step-1);el.classList.toggle('current',i===x.step-1);el.querySelector('small').textContent=i<x.step-1?'Complete':i===x.step-1?'Current Stage':'Upcoming'});
-const files=['company-setup.html','application-draft.html','general-application.html','documentation-package.html','officer-confirmation.html','engineering-report-pending.html','final-review-report-uploaded.html','engineering-report-preview.html'];
-const stepNames=['Company Setup','Application Draft','General Application','Documentation Package','Officer Confirmation','Engineering Report Pending','Final Review · Report Uploaded','Engineering Report Preview'];
+const files=['company-setup.html','application-draft.html','general-application.html','documentation-package.html','officer-confirmation.html','engineering-report-pending.html','final-review-report-uploaded.html','engineering-report-preview.html','final-review-license-agreement-pending.html','certification-issued.html'];
+const stepNames=['Company Setup','Application Draft','General Application','Documentation Package','Officer Confirmation','Engineering Report Pending','Final Review · Report Uploaded','Engineering Report Preview','Final Review · License Agreement Pending','Certification Issued'];
 let stepNav=document.querySelector('.record-review-nav');
 if(!stepNav){
  stepNav=document.createElement('nav');stepNav.className='record-review-nav step-access-nav';
@@ -53,7 +53,7 @@ if(controls){
  const prev=controls.querySelector('#prevPage,.step-prev');
  const next=controls.querySelector('#nextPage,.step-next');
  if(prev){prev.href='./'+files[Math.max(0,n-7)];prev.textContent='← Previous step';if(n===6)prev.style.display='none';}
- if(next){next.href='./'+files[Math.min(7,n-5)];next.textContent='Next step →';if(n===13)next.style.display='none';}
+ if(next){next.href='./'+files[Math.min(9,n-5)];next.textContent='Next step →';if(n===13)next.style.display='none';}
  if(!controls.querySelector('a[href="./company-setup.html"]:not(#prevPage)')){const all=document.createElement('a');all.href='./company-setup.html';all.textContent='All steps and sections';controls.append(all);}
 }
 let stepLinks=stepNav.querySelector('.step-access-links');
