@@ -70,7 +70,7 @@
 @media(max-width:900px){.new-page .review-grid{grid-template-columns:1fr}.new-page .form-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.new-page .form-grid.two,.new-page .form-grid.three{grid-template-columns:1fr}.new-page .progress-stages{grid-template-columns:repeat(3,minmax(0,1fr))}.new-page .directory-head,.new-page .record-card header{align-items:flex-start;flex-direction:column}.new-page .thread-card{padding:14px}.new-page .message>div{align-items:flex-start;flex-direction:column;gap:2px}}
 
-/* ===== Exact layout refinements for PDF screens 22, 23 and 31 ===== */
+/* ===== Exact layout refinements for PDF screens 22, 23 and 30–31 (merged) ===== */
 /* Screen 22 — Submitted Application */
 .submitted-topbar{display:flex;justify-content:space-between;align-items:center;min-height:30px;margin:-8px 0 20px;padding-bottom:8px;border-bottom:1px solid #e7ded5}
 .submitted-topbar>a{font-size:13px;font-weight:700;color:#786d64;text-decoration:none}
@@ -123,7 +123,7 @@ body[data-page="23"] .inspection-card p{font-size:11px;line-height:1.35}
 body[data-page="23"] .inspection-check,body[data-page="23"] .record-field-label{font-size:11px}
 body[data-page="23"] .inspection-card textarea{min-height:48px;font-size:11px}
 
-/* Screen 31 — expanded standards directory */
+/* Screens 30–31 — Standards Directory with its first standard expanded by default */
 body:has(.standards-card) .new-page{max-width:1700px}
 body:has(.standards-card) .page-head{margin-bottom:20px}
 body:has(.standards-card) .page-head h1{font-size:30px;letter-spacing:-.4px}
