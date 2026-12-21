@@ -194,3 +194,11 @@ body[data-company-page="messages"] .message-section-title{font-size:17px;color:#
 body[data-company-page="messages"] .message-section-title span{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;margin-left:5px;border-radius:20px;background:#f7e8e6;color:#a84b4b;font-size:11px}
 body[data-company-page="messages"] .resolved-message-section{margin-top:28px}
 body[data-company-page="messages"] .resolved-message-section>.message-section-title{margin-bottom:12px}
+
+/* PDF PAGE 20 — reply action and helper text stay on one line. */
+body[data-company-page="messages"] .thread-reply-example{margin-top:28px}
+body[data-company-page="messages"] .thread-reply-example>.message-section-title{margin-bottom:12px}
+body[data-company-page="messages"] .thread-reply-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+body[data-company-page="messages"] .thread-reply-row .company-primary{font-size:13px;min-height:34px;padding:7px 13px}
+body[data-company-page="messages"] .thread-reply-row span{font-size:13px;color:#514840}
+@media(max-width:480px){body[data-company-page="messages"] .thread-reply-row{align-items:flex-start;flex-direction:column;gap:7px}}
