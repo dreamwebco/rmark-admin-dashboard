@@ -68,16 +68,7 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script>
-const toast=document.getElementById('toast');let toastTimer;
-function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);}
-document.querySelectorAll('[data-toast]').forEach(button=>button.addEventListener('click',()=>notify(button.dataset.toast)));
-document.querySelectorAll('[data-collapse]').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.collapse);target.classList.toggle('hidden');button.textContent=target.classList.contains('hidden')?'⌄':'⌃';}));
-document.getElementById('addCompany').addEventListener('click',()=>location.href='./companies.html');
-document.querySelectorAll('[data-open-record="6"]').forEach(button=>button.addEventListener('click',()=>location.href='./company-setup.html'));
-document.querySelectorAll('[data-dashboard-notice]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();notify(link.dataset.dashboardNotice);}));
-document.querySelectorAll('.workflow-actions .pill.blue').forEach(button=>button.addEventListener('click',()=>location.href='./companies.html'));
-</script>
+<script src="./js/dashboard.js" defer></script>
 
 </body>
 </html>
