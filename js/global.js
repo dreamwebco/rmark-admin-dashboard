@@ -703,3 +703,122 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
     });
   });
 })();
+
+
+/* ===== SHARED TABLE SORTING =====
+   Every data table gets clickable, keyboard-accessible column headings.
+   Sorting is client-side and keeps expandable detail rows attached to their
+   parent record (for example, expanded Maintenance standards). */
+(() => {
+  "use strict";
+
+  const collator = new Intl.Collator(undefined, {
+    numeric: true,
+    sensitivity: "base"
+  });
+
+  function getCellValue(row, index) {
+    const cell = row.cells[index];
+    if (!cell) return "";
+    return (cell.dataset.sortValue || cell.innerText || cell.textContent || "")
+      .replace(/[↕↑↓]/g, "")
+      .replace(/\\s+/g, " ")
+      .trim();
+  }
+
+  function compareValues(a, b) {
+    if (!a) return b ? 1 : 0;
+    if (!b) return -1;
+
+    const dateA = Date.parse(a);
+    const dateB = Date.parse(b);
+    const looksLikeDate = /\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\b|\\d{4}-\\d{1,2}-\\d{1,2}/i;
+    if (looksLikeDate.test(a) && looksLikeDate.test(b) &&
+        Number.isFinite(dateA) && Number.isFinite(dateB)) {
+      return dateA - dateB;
+    }
+
+    const numberA = Number(a.replace(/[$,%]/g, "").replace(/,/g, ""));
+    const numberB = Number(b.replace(/[$,%]/g, "").replace(/,/g, ""));
+    if (a !== "" && b !== "" && Number.isFinite(numberA) && Number.isFinite(numberB)) {
+      return numberA - numberB;
+    }
+    return collator.compare(a, b);
+  }
+
+  function rowGroups(tbody) {
+    const groups = [];
+    [...tbody.rows].forEach((row) => {
+      if (row.classList.contains("standard-expanded") && groups.length) {
+        groups[groups.length - 1].push(row);
+      } else {
+        groups.push([row]);
+      }
+    });
+    return groups;
+  }
+
+  function sortTable(table, columnIndex, direction) {
+    const tbody = table.tBodies[0];
+    if (!tbody) return;
+
+    const groups = rowGroups(tbody);
+    groups.sort((groupA, groupB) => {
+      const result = compareValues(
+        getCellValue(groupA[0], columnIndex),
+        getCellValue(groupB[0], columnIndex)
+      );
+      return result * (direction === "asc" ? 1 : -1);
+    });
+
+    const fragment = document.createDocumentFragment();
+    groups.forEach((group) => group.forEach((row) => fragment.append(row)));
+    tbody.append(fragment);
+  }
+
+  document.querySelectorAll("table").forEach((table) => {
+    if (!table.tHead || !table.tBodies.length) return;
+
+    const headerRow = table.tHead.rows[table.tHead.rows.length - 1];
+    if (!headerRow) return;
+
+    [...headerRow.cells].forEach((th, index) => {
+      const label = th.textContent.replace(/[↕↑↓]/g, "").trim();
+      if (!label || /^(actions|action)$/i.test(label) || th.colSpan > 1) return;
+
+      th.classList.add("sortable-column");
+      th.setAttribute("aria-sort", "none");
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "table-sort-button";
+      button.setAttribute("aria-label", `Sort by ${label}`);
+
+      const labelNode = document.createElement("span");
+      labelNode.className = "table-sort-label";
+      while (th.firstChild) labelNode.append(th.firstChild);
+
+      const indicator = document.createElement("span");
+      indicator.className = "table-sort-indicator";
+      indicator.setAttribute("aria-hidden", "true");
+      indicator.textContent = "↕";
+
+      button.append(labelNode, indicator);
+      th.append(button);
+
+      button.addEventListener("click", () => {
+        const current = th.getAttribute("aria-sort");
+        const direction = current === "ascending" ? "desc" : "asc";
+
+        headerRow.querySelectorAll("th").forEach((header) => {
+          header.setAttribute("aria-sort", "none");
+          header.querySelector(".table-sort-indicator")?.replaceChildren("↕");
+        });
+
+        th.setAttribute("aria-sort", direction === "asc" ? "ascending" : "descending");
+        indicator.textContent = direction === "asc" ? "↑" : "↓";
+        sortTable(table, index, direction);
+      });
+    });
+  });
+})();
