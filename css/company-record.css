@@ -62,3 +62,10 @@
 .record-state-picker button.active{color:#9b4b2c}
 @media(max-width:900px){.record-columns{grid-template-columns:1fr}.record-side{grid-template-columns:1fr 1fr}.record-side .inspection-card{grid-column:1/-1}}
 @media(max-width:650px){.record-heading h1{font-size:24px}.record-banner{align-items:flex-start;flex-direction:column}.record-comms{text-align:left}.progress-stages{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.record-side{grid-template-columns:1fr}.record-side .inspection-card{grid-column:auto}.detail-row,.contact-row,.statement-row,.doc-line{grid-template-columns:1fr;gap:3px}.record-state-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Separate-page navigation links */
+.nav a{border:0;background:transparent;color:#e8d9cc;text-align:left;padding:12px 11px;border-radius:5px;display:flex;align-items:center;gap:11px;font-size:14px;white-space:normal;line-height:1.3;text-decoration:none}
+.nav a:hover{background:#ffffff12}
+.nav .ico{width:18px;text-align:center;font-size:17px;flex:0 0 18px}
+.record-review-nav a{border:0;background:transparent;color:#984624;font-weight:750;font-size:12px;padding:5px 0;text-decoration:none}
+.record-review-nav a:hover{text-decoration:underline}
