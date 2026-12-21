@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-Mark Certification · Messages</title>
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/company-portal.css">
+</head>
+<body class="company-portal" data-company-page="messages">
+<div class="app">
+<aside class="sidebar company-sidebar">
+<a class="brand" href="./dashboard.html"><img src="../assets/logo.png" alt="R-Mark Certification"></a>
+<div class="nav-label">COMPANY PORTAL</div>
+<nav class="nav"><a href="./dashboard.html">Home</a><a href="./application.html">Application</a><a class="active" href="./messages.html">Messages</a><a href="#" data-company-placeholder="Company Details">Company Details</a></nav>
+<div class="company-user"><b>Primary Contact</b><span>Summit Storage Works</span></div>
+</aside>
+<main class="main company-main">
+<header class="company-topbar"><div class="company-account"><span class="company-monogram small">SS</span><b>Summit Storage Works</b></div></header>
+<header class="company-page-head"><h1>Messages</h1><p>Summit Storage Works · Company communications</p></header>
+<section class="company-messages-head">
+<div><h2>More Information</h2><p id="messagesIntro">2 open comments for Summit Storage Works.</p></div>
+<button class="company-secondary" id="askAdmin">Ask Admin a question</button>
+</section>
+<div class="message-toolbar">
+<div class="message-tabs" role="tablist" aria-label="Message status">
+<button class="message-tab active" id="openTab" role="tab" aria-selected="true">Open <span id="openCount">2</span></button>
+<button class="message-tab" id="resolvedTab" role="tab" aria-selected="false">Resolved</button>
+</div>
+<button class="message-text-action" id="resolveAll">Resolve all open comments</button>
+</div>
+<section id="openMessages" class="message-list" aria-label="Open comments">
+<article class="message-card" data-message="qed">
+<div class="message-card-top"><span class="message-status unresolved">UNRESOLVED</span><button class="message-text-action resolve-one">Mark as Resolved</button></div>
+<h3>Can we use the prior QED credential?</h3>
+<p class="message-meta">Company → Admin · Waiting on RMark Admin</p>
+<p class="message-description">Sent from this company’s case. Replies stay in this same thread.</p>
+</article>
+<article class="message-card" data-message="checklist">
+<div class="message-card-top"><span class="message-status unresolved">UNRESOLVED</span><button class="message-text-action resolve-one">Mark as Resolved</button></div>
+<h3>Where should we find the submission checklist?</h3>
+<p class="message-meta">Company → Admin · Reply received</p>
+<p class="message-description">RMark Admin shared the checklist. This comment is still open until it’s closed.</p>
+</article>
+</section>
+<section id="resolvedMessages" class="message-list" aria-label="Resolved conversations" hidden>
+<article class="message-card" data-message="qed">
+<div class="message-card-top"><span class="message-status resolved">RESOLVED</span></div>
+<h3>Can we use the prior QED credential?</h3>
+<p class="message-meta">Resolved by Summit Storage Works</p>
+<p class="message-description">Sent from this company’s case. Replies stay in this same thread.</p>
+</article>
+<article class="message-card" data-message="checklist">
+<div class="message-card-top"><span class="message-status resolved">RESOLVED</span></div>
+<h3>Where should we find the submission checklist?</h3>
+<p class="message-meta">Resolved by Summit Storage Works</p>
+<p class="message-description">RMark Admin shared the checklist. This comment is retained here for reference.</p>
+</article>
+</section>
+<a class="company-secondary messages-back" href="./dashboard.html">← Back to Company Home</a>
+</main>
+<div class="company-message-dialog" id="askDialog" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">
+<div class="company-message-dialog-panel"><button class="dialog-close" id="closeAsk" aria-label="Close">×</button><span class="eyebrow">COMPANY → ADMIN</span><h2 id="askTitle">Ask Admin a question</h2><p>Send a question to RMark Admin. Replies will stay in this message thread.</p><label>Subject<input id="questionSubject" placeholder="Enter a subject"></label><label>Message<textarea id="questionBody" rows="4" placeholder="Type your question"></textarea></label><div class="dialog-actions"><button class="company-secondary" id="cancelAsk">Cancel</button><button class="company-primary" id="sendAsk">Send question</button></div></div>
+</div>
+<div class="company-message-dialog" id="resolveDialog" hidden role="dialog" aria-modal="true" aria-labelledby="resolveTitle">
+<div class="company-message-dialog-panel"><h2 id="resolveTitle">Resolve 2 Open Comments?</h2><p>This closes only the open comments you can resolve on Summit Storage Works’ record. Replies stay in history. Certification does not advance.</p><div class="dialog-actions"><button class="company-secondary" id="cancelResolve">Cancel</button><button class="company-primary" id="confirmResolve">Resolve 2 comments</button></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="./messages.js" defer></script>
+</body></html>
