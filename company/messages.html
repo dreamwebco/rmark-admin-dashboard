@@ -17,16 +17,10 @@
 <header class="company-topbar"><div class="company-account"><span class="company-monogram small">SS</span><b>Summit Storage Works</b></div></header>
 <header class="company-page-head"><h1>Messages</h1><p>Summit Storage Works · Company communications</p></header>
 <section class="company-messages-head">
-<div><h2>More Information</h2><p id="messagesIntro">2 open comments for Summit Storage Works.</p></div>
+<div><h2>More Information</h2><p id="messagesIntro">Open questions and resolved conversations for Summit Storage Works.</p></div>
 <button class="company-secondary" id="askAdmin">Ask Admin a question</button>
 </section>
-<div class="message-toolbar">
-<div class="message-tabs" role="tablist" aria-label="Message status">
-<button class="message-tab active" id="openTab" role="tab" aria-selected="true">Open <span id="openCount">2</span></button>
-<button class="message-tab" id="resolvedTab" role="tab" aria-selected="false">Resolved</button>
-</div>
-<button class="message-text-action" id="resolveAll">Resolve all open comments</button>
-</div>
+<div class="message-toolbar"><h2 class="message-section-title">Open comments <span id="openCount">2</span></h2><button class="message-text-action" id="resolveAll">Resolve all open comments</button></div>
 <section id="openMessages" class="message-list" aria-label="Open comments">
 <article class="message-card" data-message="qed">
 <div class="message-card-top"><span class="message-status unresolved">UNRESOLVED</span><button class="message-text-action resolve-one">Mark as Resolved</button></div>
@@ -41,7 +35,7 @@
 <p class="message-description">RMark Admin shared the checklist. This comment is still open until it’s closed.</p>
 </article>
 </section>
-<section id="resolvedMessages" class="message-list" aria-label="Resolved conversations" hidden>
+<section class="resolved-message-section"><h2 class="message-section-title">Resolved conversations</h2><div id="resolvedMessages" class="message-list" aria-label="Resolved conversations">
 <article class="message-card" data-message="qed">
 <div class="message-card-top"><span class="message-status resolved">RESOLVED</span></div>
 <h3>Can we use the prior QED credential?</h3>
@@ -54,7 +48,7 @@
 <p class="message-meta">Resolved by Summit Storage Works</p>
 <p class="message-description">RMark Admin shared the checklist. This comment is retained here for reference.</p>
 </article>
-</section>
+</div></section>
 <a class="company-secondary messages-back" href="./dashboard.html">← Back to Company Home</a>
 </main>
 <div class="company-message-dialog" id="askDialog" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">
