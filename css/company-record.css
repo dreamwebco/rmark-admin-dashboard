@@ -60,3 +60,62 @@
 .record-review-nav a:hover{text-decoration:underline}
 @media(max-width:900px){.record-columns{grid-template-columns:1fr}.record-side{grid-template-columns:repeat(2,minmax(0,1fr))}.record-side .inspection-card{grid-column:1/-1}}
 @media(max-width:650px){.record-heading{flex-direction:column}.last-login{text-align:left}.record-banner{align-items:flex-start;flex-direction:column}.record-comms{text-align:left}.progress-stages{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.record-side{grid-template-columns:1fr}.record-side .inspection-card{grid-column:auto}.detail-row,.contact-row,.statement-row,.doc-line{grid-template-columns:1fr;gap:3px}.application-section>button{grid-template-columns:minmax(0,1fr) 20px}.application-section>button span{grid-column:1}.application-section>button em{grid-column:2;grid-row:1/3}}
+
+
+/* =========================================================
+   Shared workflow accordion panels
+   Used on: Final Review — License Agreement Pending (Step 9)
+            Certification Issued (Step 10)
+   ========================================================= */
+.accordion-panel{padding:12px 14px 14px;border-top:1px solid #e7ded5;background:#fffdfa;display:grid;gap:8px}
+.accordion-detail{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:12px;font-size:15px;line-height:1.45}
+.accordion-detail b{color:#655950}
+.application-section.open>button{background:#f8f1eb}
+.application-section.open>button em{color:#a84420;font-weight:800}
+
+/* =========================================================
+   Step 9 — Final Review: License Agreement Pending
+   ========================================================= */
+body[data-page="15"] .cert-doc{display:grid;grid-template-columns:minmax(145px,.8fr) minmax(0,1.2fr);gap:12px;padding:10px;background:#f5f0e8;border-radius:5px;margin-top:7px;font-size:15px}
+body[data-page="15"] .cert-doc b{font-size:15px}
+body[data-page="15"] .cert-doc a{color:#984624;font-weight:750;text-decoration:underline}
+body[data-page="15"] .attestation-quote{font-size:15px;color:#645950;margin:5px 2px 10px;line-height:1.5}
+body[data-page="15"] .attestation-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+body[data-page="15"] .attestation-head strong{font-size:15px;color:#a84420}
+body[data-page="15"] .admin-action-grid button.wide{grid-column:1/-1}
+body[data-page="15"] .admin-notes{font-size:14px;color:#756960;line-height:1.4;margin:9px 2px 0}
+body[data-page="15"] .status-certified{color:#39745a;font-weight:800}
+body[data-page="15"] .step-access-links{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+body[data-page="15"] .step-access-links a{font-size:15px;color:#984624;text-decoration:none;font-weight:700}
+body[data-page="15"] .step-access-links a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+body[data-page="15"] .step-access-links a:hover{text-decoration:underline}
+body[data-page="15"] .record-review-nav{margin-top:18px}
+body[data-page="15"] .record-review-nav .review-controls a{cursor:pointer}
+body[data-page="15"] .record-card-action{margin-top:8px;background:#a84420;color:#fff;border:0;border-radius:6px;padding:9px 12px;font-size:15px;font-weight:750}
+
+/* =========================================================
+   Step 10 — Certification Issued
+   ========================================================= */
+body[data-page="16"] .cert-doc{display:grid;grid-template-columns:minmax(145px,.8fr) minmax(0,1.2fr);gap:12px;padding:10px;background:#f5f0e8;border-radius:5px;margin-top:7px;font-size:15px}
+body[data-page="16"] .cert-doc b{font-size:15px}
+body[data-page="16"] .cert-doc a{color:#984624;font-weight:750;text-decoration:underline}
+body[data-page="16"] .attestation-quote{font-size:15px;color:#645950;margin:5px 2px 10px;line-height:1.5}
+body[data-page="16"] .attestation-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+body[data-page="16"] .attestation-head strong{font-size:15px;color:#a84420}
+body[data-page="16"] .admin-action-grid button.wide{grid-column:1/-1}
+body[data-page="16"] .admin-notes{font-size:14px;color:#756960;line-height:1.4;margin:9px 2px 0}
+body[data-page="16"] .status-certified{color:#39745a;font-weight:800}
+body[data-page="16"] .step-access-links{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+body[data-page="16"] .step-access-links a{font-size:15px;color:#984624;text-decoration:none;font-weight:700}
+body[data-page="16"] .step-access-links a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+body[data-page="16"] .step-access-links a:hover{text-decoration:underline}
+body[data-page="16"] .record-review-nav{margin-top:18px}
+body[data-page="16"] .record-review-nav .review-controls a{cursor:pointer}
+body[data-page="16"] .record-banner--certified{border-left-color:#438267;background:#e8f0e9}
+body[data-page="16"] .record-banner--certified small{color:#39745a}
+
+@media(max-width:650px){
+  .accordion-detail{grid-template-columns:1fr;gap:2px}
+  body[data-page="15"] .cert-doc,body[data-page="16"] .cert-doc{grid-template-columns:1fr;gap:3px}
+  body[data-page="15"] .attestation-head,body[data-page="16"] .attestation-head{align-items:flex-start;flex-direction:column}
+}
