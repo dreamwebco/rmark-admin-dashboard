@@ -705,3 +705,16 @@ body[data-company-page="certified-home"] .attestation-status-actions .company-pr
   background:#faf7f3;
   border-color:#d8c9bc;
 }
+
+
+/* ===== COMPANY PORTAL — GLOBAL MY ACCOUNT MENU =====
+   Shared by all Company pages; kept out of Admin/global styles. */
+.company-account-menu{position:relative;margin-left:18px;flex:0 0 auto}
+.company-account-dropdown{position:relative}
+.company-account-dropdown>summary{list-style:none;display:inline-flex;align-items:center;gap:9px;min-height:30px;padding:5px 11px;border:1px solid #e4d8ce;border-radius:5px;background:#fff;color:#684b3b;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.company-account-dropdown>summary::-webkit-details-marker{display:none}
+.company-account-dropdown>summary span{font-size:14px;color:#984a2c}
+.company-account-options{position:absolute;z-index:1000;top:calc(100% + 6px);right:0;min-width:166px;padding:5px;background:#fff;border:1px solid #e7e2dc;border-radius:7px;box-shadow:0 8px 22px #3029231c}
+.company-account-options a{display:block;padding:9px 10px;border-radius:4px;color:#493b32;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+.company-account-options a:hover{background:#f6f1eb;color:#984a2c}
+@media(max-width:480px){.company-account-menu{margin-left:auto}.company-account-dropdown>summary{font-size:11px;padding:5px 8px}.company-account-options{min-width:150px}}
