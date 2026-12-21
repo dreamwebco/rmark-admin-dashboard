@@ -796,7 +796,10 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
 
       const labelNode = document.createElement("span");
       labelNode.className = "table-sort-label";
-      while (th.firstChild) labelNode.append(th.firstChild);
+      /* Remove legacy static sort glyphs so each header shows one indicator only. */
+      const cleanLabel = document.createElement("span");
+      cleanLabel.textContent = label;
+      labelNode.append(cleanLabel);
 
       const indicator = document.createElement("span");
       indicator.className = "table-sort-indicator";
