@@ -69,3 +69,9 @@ button{font:inherit;cursor:pointer}
 .ui-icon-light { filter: none; }
 .company-search .ui-icon { width: 17px; height: 17px; }
 .row-menu .ui-icon { width: 20px; height: 20px; vertical-align: middle; }
+
+
+/* Dashboard icon traced from the supplied PDF sidebar reference. */
+.nav a:first-child .ico {
+  background-image: url("../assets/dashboard-grid.svg");
+}
