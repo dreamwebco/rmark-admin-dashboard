@@ -23,3 +23,45 @@
 @media(max-width:950px){.stakeholder-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.stakeholder-grid article:nth-child(2){border-right:0}.stakeholder-grid article:nth-child(3){padding-left:0}.progress-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.company-portal .company-sidebar{position:relative;width:100%;height:auto;padding:9px 12px}.company-portal .brand{height:58px;margin:0 0 10px}.company-portal .nav-label,.company-portal .company-user{display:none}.company-portal .nav{display:flex;flex-wrap:wrap}.company-portal .nav a{padding:8px 10px}.company-portal .company-main{margin:0;padding:0 14px 28px}.company-topbar{margin:0 -14px 18px;padding:0 14px}.company-title-row{gap:10px}.company-monogram{width:86px;height:64px;flex-basis:86px}.company-title-row h1{font-size:24px}.company-action-banner{align-items:flex-start;flex-direction:column}.stakeholder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-track{grid-template-columns:repeat(2,minmax(0,1fr))}.field-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.integrity-item{flex-direction:column}.integrity-controls{align-self:flex-start}}
 @media(max-width:480px){.stakeholder-grid{grid-template-columns:1fr}.stakeholder-grid article{border-right:0;border-bottom:1px solid #e9e3dd;padding:0 0 10px!important}.stakeholder-grid article:last-child{border:0}.progress-track{grid-template-columns:1fr 1fr}.field-grid.three,.field-grid.two{grid-template-columns:1fr}.application-toggle{grid-template-columns:minmax(0,1fr) auto 16px;gap:6px}.application-toggle small{max-width:230px}.application-actions{flex-direction:column;align-items:stretch}.company-title-row h1{font-size:21px}}
+
+
+/* ===== COMPANY DASHBOARD TYPOGRAPHY — MATCH ADMIN GLOBAL SCALE =====
+   Scoped to Company Home so the Application page typography is unchanged.
+   Values follow the final readable type scale in css/dashboard.css. */
+body[data-company-page="home"] { font-size:18px; line-height:1.5; }
+body[data-company-page="home"] .company-sidebar .nav-label { font-size:11px; }
+body[data-company-page="home"] .company-sidebar .nav a { font-size:14px; line-height:1.3; }
+body[data-company-page="home"] .company-user { font-size:12px; }
+body[data-company-page="home"] .company-user span { font-size:11px; }
+body[data-company-page="home"] .company-topbar .role-pill { font-size:14px; }
+body[data-company-page="home"] .company-title-row h1 { font-size:34px; line-height:1.2; }
+body[data-company-page="home"] .company-title-row p { font-size:17px; line-height:1.45; }
+body[data-company-page="home"] .company-action-banner .eyebrow { font-size:13px; }
+body[data-company-page="home"] .company-action-banner h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="home"] .company-action-banner p { font-size:16px; line-height:1.5; }
+body[data-company-page="home"] .company-primary,
+body[data-company-page="home"] .company-secondary,
+body[data-company-page="home"] .outline-action { font-size:14px; min-height:38px; padding:8px 14px; }
+body[data-company-page="home"] .company-card h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="home"] .section-intro { font-size:16px; line-height:1.45; }
+body[data-company-page="home"] .stakeholder-grid article>span { font-size:14px; }
+body[data-company-page="home"] .stakeholder-grid h3 { font-size:17px; line-height:1.3; }
+body[data-company-page="home"] .stakeholder-grid p { font-size:14px; line-height:1.45; min-height:40px; }
+body[data-company-page="home"] .stakeholder-grid small { font-size:12px; }
+body[data-company-page="home"] .stakeholder-grid a { font-size:14px; padding:7px 12px; }
+body[data-company-page="home"] .progress-stage { padding:10px; min-height:90px; }
+body[data-company-page="home"] .progress-stage>b { font-size:12px; }
+body[data-company-page="home"] .progress-stage h3 { font-size:14px; line-height:1.35; }
+body[data-company-page="home"] .progress-stage strong { font-size:14px; }
+body[data-company-page="home"] .progress-stage small { font-size:12px; }
+body[data-company-page="home"] .company-table { font-size:15px; }
+body[data-company-page="home"] .company-table th { font-size:13px; padding:11px; }
+body[data-company-page="home"] .company-table td { padding:12px 11px; }
+body[data-company-page="home"] .toast { font-size:16px; }
+@media(max-width:760px) {
+  body[data-company-page="home"] .company-title-row h1 { font-size:29px; }
+  body[data-company-page="home"] .company-title-row p { font-size:15px; }
+}
+@media(max-width:480px) {
+  body[data-company-page="home"] .company-title-row h1 { font-size:26px; }
+}
