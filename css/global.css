@@ -78,7 +78,7 @@ button{font:inherit;cursor:pointer}
 
 
 /* ===== SORTABLE TABLE HEADERS ===== */
-th.sortable-column { padding: 0; }
+th.sortable-column { }
 .table-sort-button {
   appearance: none;
   display: inline-flex;
@@ -87,7 +87,7 @@ th.sortable-column { padding: 0; }
   gap: 7px;
   width: 100%;
   min-height: inherit;
-  padding: inherit;
+  padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
