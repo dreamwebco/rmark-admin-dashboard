@@ -35,25 +35,4 @@
 <a href="./company-setup.html" >1. Company Setup</a><a href="./application-draft.html" >2. Application Draft</a><a href="./general-application.html" >3. General Application</a><a href="./documentation-package.html" >4. Documentation Package</a><a href="./officer-confirmation.html" >5. Officer Confirmation</a><a href="./engineering-report-pending.html" >6. Engineering Report Pending</a><a href="./final-review-report-uploaded.html" >7. Final Review · Report Uploaded</a><a href="./engineering-report-preview.html" >8. Engineering Report Preview</a><a href="./final-review-license-agreement-pending.html" aria-current="page">9. Final Review · License Agreement Pending</a><a href="./certification-issued.html" >10. Certification Issued</a>
 </div></nav>
 </section></main><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
-<script>
-document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent=b.dataset.demo+' · Demo action';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}));
-const accordionDetails={"General Application":[["Company","Ironbridge Rack Systems"],["Country","United States"],["Primary Contact","Avery Chen · avery.chen@example.com"],["Phone","On file"],["Website","On file"],["RMI Member in Good Standing","Yes"]],"Corporate Officer & Manufacturing Locations":[["Corporate Officer","Morgan Lee · morgan.lee@example.com"],["Officer Confirmation","Submitted · Dec. 4, 2026"],["Manufacturing Locations","1 location submitted"],["Location Status","Included in submitted application"]],"Qualified Engineering Delegate":[["QED 1","Taylor Brooks"],["QED 2","Jordan Cole"],["Credentials","Submitted for review"]],"Product / Model & Standard":[["Product / Model","Ironbridge Rack Systems product line"],["Standard","MH16.1 · Structural"],["Application Status","Submitted"]],"Documentation Package":[["Material Integrity","Material Integrity SOP.pdf · Uploaded"],["Product Integrity","Product Integrity documentation · Uploaded"],["Welding Integrity","Welding Integrity SOP.pdf · Uploaded"],["Supporting Evidence","3 documents submitted"]],"Certifications":[["R-Mark Certificate.pdf","Uploaded by Jamie Rivera · Dec. 8, 2026"],["Certificate Status","Issued"],["Certificate Type","R-Mark Certification"]],"License Agreement":[["Signed License Agreement","Not yet uploaded"],["Required Action","Upload the signed License Agreement to complete certification."],["Status","Pending RMark Admin"]]};
-document.querySelectorAll('.application-section>button').forEach(button=>{
- button.addEventListener('click',()=>{
-  const section=button.closest('.application-section');
-  const open=section.classList.toggle('open');
-  button.setAttribute('aria-expanded',String(open));
-  const indicator=button.querySelector('em');
-  if(indicator)indicator.textContent=open?'−':'+';
-  let panel=section.querySelector('.accordion-panel');
-  if(!open){if(panel)panel.remove();return;}
-  if(!panel){
-   const title=button.querySelector('b')?.textContent.trim()||'Details';
-   const rows=accordionDetails[title]||[['Status','Submitted information is available for admin review.']];
-   panel=document.createElement('div');panel.className='accordion-panel';
-   panel.innerHTML=rows.map(([label,value])=>'<div class="accordion-detail"><b>'+label+'</b><span>'+value+'</span></div>').join('');
-   section.append(panel);
-  }
- });
-});
-</script></body></html>
+<script src="./js/company-record-final-review.js" defer></script></body></html>
