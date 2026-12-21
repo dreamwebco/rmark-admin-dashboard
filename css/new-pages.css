@@ -1,0 +1,71 @@
+/* PDF screens 22–31: Submitted Application, Communications, Attestation and Maintenance */
+.new-page{max-width:1700px}
+.new-page .page-head{margin-bottom:22px}
+.new-page .page-head h1{font-size:32px;margin:0 0 5px}
+.new-page .page-head .sub{font-size:15px;color:var(--muted)}
+.back-link{display:inline-block;color:#984624;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:12px}
+.back-link:hover{text-decoration:underline}
+.new-page .record-card{margin-bottom:14px}
+.new-page .record-card h2{font-size:21px;margin:0}
+.new-page .record-card header,.directory-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.new-page .record-banner{margin-bottom:16px}
+.new-page .record-banner h2{font-size:20px}
+.new-page .button-row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.new-page .primary{display:inline-flex;align-items:center;justify-content:center;border:1px solid #a84420;background:#a84420;color:#fff;border-radius:6px;padding:10px 15px;font-size:14px;font-weight:750;text-decoration:none}
+.new-page .primary:hover{background:#873416}
+.new-page .secondary-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.new-page .form-grid{display:grid;gap:12px;margin-top:12px}
+.new-page .form-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.new-page .form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.new-page .form-grid label{display:grid;gap:5px;color:#655950;font-size:13px;font-weight:700;min-width:0}
+.new-page .form-grid input{height:37px;width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;background:#fff;padding:7px 9px;color:var(--ink);font:inherit;font-size:14px;font-weight:400}
+.new-page .muted-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.new-page .rust{color:#a84420}
+.new-page .green-text{color:#39745a;font-weight:700}
+.new-page .progress-panel{padding:15px 17px;margin-bottom:16px}
+.new-page .progress-stages{grid-template-columns:repeat(6,minmax(0,1fr))}
+.new-page .progress-stages b{font-size:12px}
+.new-page .table-scroll{width:100%;overflow-x:auto}
+.new-page .data-table{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
+.new-page .data-table th{background:#f2eee8;color:#655950;text-align:left;padding:12px 10px;font-size:11px;letter-spacing:.025em;white-space:nowrap}
+.new-page .data-table td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.new-page .data-table td small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.new-page .data-table a{color:#984624;text-decoration:none;font-weight:750;white-space:nowrap}
+.new-page .data-table a:hover{text-decoration:underline}
+.new-page .data-table.compact{min-width:0}
+.new-page .data-table.compact td{padding:10px 8px}
+.new-page .status-pill{display:inline-block;background:#f0ebe5;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700}
+.new-page .thread-card{padding:18px 20px}
+.new-page .thread-card header{align-items:center;margin-bottom:14px}
+.new-page .thread-card header h3{margin:0}
+.new-page .message{padding:12px 0;border-bottom:1px solid #eee7df}
+.new-page .message>div{display:flex;justify-content:space-between;gap:12px}
+.new-page .message time{font-size:13px;color:var(--muted);white-space:nowrap}
+.new-page .message p{margin:5px 0 0;font-size:14px}
+.new-page textarea{display:block;width:100%;min-height:76px;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit;font-size:14px;resize:vertical;margin:8px 0 12px}
+.new-page .review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.new-page .review-grid>div{display:grid;gap:14px}
+.new-page .comment-card{background:#f8f4ef;border:1px solid var(--line);border-radius:7px;padding:12px;margin:8px 0}
+.new-page .comment-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.new-page .comment-top b{font-size:12px;color:#984624}
+.new-page .comment-card p{font-size:14px;font-weight:650;margin:9px 0 5px}
+.new-page .comment-card small{font-size:12px;color:var(--muted)}
+.new-page .comment-status{margin-top:10px;color:#984624;font-size:13px;font-weight:750}
+.new-page .text-action{border:0;background:transparent;color:#984624;font-size:13px;font-weight:750;padding:5px;cursor:pointer}
+.new-page .confirm-dialog{max-width:430px;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 16px 50px #0003}
+.new-page .confirm-dialog::backdrop{background:#20171088}
+.new-page .confirm-dialog h3{margin:0 0 10px}
+.new-page .confirm-dialog p{font-size:14px;color:var(--muted);line-height:1.5}
+.new-page .directory-head{align-items:center;margin-bottom:18px}
+.new-page .directory-head p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.new-page .standards-card header{align-items:center;margin-bottom:16px}
+.new-page .expand-standard{border:0;background:transparent;color:#984624;font-size:18px;font-weight:800;padding:4px 10px}
+.new-page .standard-expanded td{background:#f2eee8;padding:0!important}
+.new-page .nested-table{width:100%;border-collapse:collapse;font-size:13px}
+.new-page .nested-table th{background:#f2eee8;text-align:left;padding:12px 14px;color:#655950}
+.new-page .nested-table td{padding:10px 14px;border:0}
+.new-page .communications-card{padding:0 18px 18px}
+.new-page .communications-card>.record-banner{margin:0 -18px 12px;border-radius:9px 9px 0 0;border-left:4px solid #e78a4c}
+.new-page .communications-card .record-banner strong{font-size:12px;color:#984624;white-space:nowrap}
+@media(max-width:900px){.new-page .review-grid{grid-template-columns:1fr}.new-page .form-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.new-page .form-grid.two,.new-page .form-grid.three{grid-template-columns:1fr}.new-page .progress-stages{grid-template-columns:repeat(3,minmax(0,1fr))}.new-page .directory-head,.new-page .record-card header{align-items:flex-start;flex-direction:column}.new-page .thread-card{padding:14px}.new-page .message>div{align-items:flex-start;flex-direction:column;gap:2px}}
