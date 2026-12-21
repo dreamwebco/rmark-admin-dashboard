@@ -482,7 +482,7 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
         cell.colSpan = 5;
         const table = document.createElement("table");
         table.className = "nested-table";
-        table.innerHTML = "<thead><tr><th>Company</th><th>Primary Contact Name</th><th>Email</th><th>Last Attested</th></tr></thead><tbody><tr><td>Atlas Storage Systems</td><td>Morgan Parker</td><td>morgan.parker@example.com</td><td>Jan. 22, 2026</td></tr><tr><td>Fox River Storage</td><td>Jordan Smith</td><td>jordan.smith@example.com</td><td>Jan. 14, 2027</td></tr><tr><td>Oakridge Steel Works</td><td>Cameron Lee</td><td>cameron.lee@example.com</td><td>Jan. 28, 2026</td></tr><tr><td>Valley Steel Systems</td><td>Sam Rivera</td><td>sam.rivera@example.com</td><td>Jan. 19, 2027</td></tr></tbody>";
+        table.innerHTML = "<colgroup><col style=\"width:24%\"><col style=\"width:20%\"><col style=\"width:30%\"><col style=\"width:26%\"></colgroup><thead><tr><th>Company</th><th>Primary Contact Name</th><th>Email</th><th>Last Attested</th></tr></thead><tbody><tr><td>Atlas Storage Systems</td><td>Morgan Parker</td><td>morgan.parker@example.com</td><td>Jan. 22, 2026</td></tr><tr><td>Fox River Storage</td><td>Jordan Smith</td><td>jordan.smith@example.com</td><td>Jan. 14, 2027</td></tr><tr><td>Oakridge Steel Works</td><td>Cameron Lee</td><td>cameron.lee@example.com</td><td>Jan. 28, 2026</td></tr><tr><td>Valley Steel Systems</td><td>Sam Rivera</td><td>sam.rivera@example.com</td><td>Jan. 19, 2027</td></tr></tbody>";
         cell.append(table);
         detailRow.append(cell);
         row.after(detailRow);
