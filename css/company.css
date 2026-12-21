@@ -1,28 +1,28 @@
 /* Companies directory — page 5 */
 .companies-view{max-width:1500px}
 .companies-page-head{margin:0 0 28px}
-.companies-page-head h1{font-size:30px;line-height:1.2;margin:0 0 7px;letter-spacing:-.5px}
-.companies-page-head p{margin:0;color:var(--muted);font-size:14px}
+.companies-page-head h1{font-size:32px;line-height:1.2;margin:0 0 7px;letter-spacing:-.5px}
+.companies-page-head p{margin:0;color:var(--muted);font-size:16px}
 .company-directory{padding:22px 24px 20px}
 .directory-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:20px}
-.directory-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:9px}
-.directory-count{font-size:12px;background:#f0e9e4;color:#54453b;border-radius:5px;padding:3px 7px;font-weight:750}
-.directory-head p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.directory-title{font-size:22px;font-weight:800;display:flex;align-items:center;gap:9px}
+.directory-count{font-size:14px;background:#f0e9e4;color:#54453b;border-radius:5px;padding:3px 7px;font-weight:750}
+.directory-head p{font-size:15px;color:var(--muted);margin:6px 0 0}
 .directory-actions{display:flex;gap:10px;align-items:center}
-.secondary-btn{border:1px solid var(--line);background:#fff;color:#57483e;border-radius:7px;padding:10px 14px;font-weight:650;font-size:13px;white-space:nowrap}
+.secondary-btn{border:1px solid var(--line);background:#fff;color:#57483e;border-radius:7px;padding:10px 14px;font-weight:650;font-size:15px;white-space:nowrap}
 .secondary-btn:hover{background:#faf7f4;border-color:#cbb9ab}
 .directory-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;position:relative}
 .company-search{height:42px;width:min(390px,100%);border:1px solid var(--line);border-radius:7px;background:#fff;display:flex;align-items:center;gap:9px;padding:0 12px;color:#84786f}
-.company-search span{font-size:20px;line-height:1}
-.company-search input{border:0;outline:0;min-width:0;width:100%;font:inherit;font-size:13px;color:var(--ink);background:transparent}
+.company-search span{font-size:22px;line-height:1}
+.company-search input{border:0;outline:0;min-width:0;width:100%;font:inherit;font-size:15px;color:var(--ink);background:transparent}
 .company-search:focus-within{border-color:#a75a38;box-shadow:0 0 0 3px #a75a3818}
 .filter-controls{display:flex;align-items:end;gap:12px;padding:12px 14px;background:#faf7f4;border:1px solid var(--line);border-radius:8px}
-.filter-controls label{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:700}
-.filter-controls select{height:34px;min-width:190px;border:1px solid var(--line);border-radius:5px;background:white;padding:0 8px;color:var(--ink);font:inherit;font-size:12px}
-.text-action{border:0;background:transparent;color:#9b4828;font-weight:700;padding:8px 4px;font-size:12px}
+.filter-controls label{display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:700}
+.filter-controls select{height:34px;min-width:190px;border:1px solid var(--line);border-radius:5px;background:white;padding:0 8px;color:var(--ink);font:inherit;font-size:14px}
+.text-action{border:0;background:transparent;color:#9b4828;font-weight:700;padding:8px 4px;font-size:14px}
 .company-table-wrap{width:100%;overflow-x:auto}
-.company-table{width:100%;border-collapse:collapse;min-width:780px;font-size:13px}
-.company-table th{background:#f2ede9;color:#665b53;text-align:left;text-transform:uppercase;letter-spacing:.025em;font-size:10px;font-weight:800;padding:12px 10px;white-space:nowrap}
+.company-table{width:100%;border-collapse:collapse;min-width:780px;font-size:15px}
+.company-table th{background:#f2ede9;color:#665b53;text-align:left;text-transform:uppercase;letter-spacing:.025em;font-size:12px;font-weight:800;padding:12px 10px;white-space:nowrap}
 .company-table th:first-child{border-radius:6px 0 0 6px}
 .company-table th:last-child{border-radius:0 6px 6px 0;text-align:center}
 .company-table td{padding:15px 10px;border-bottom:1px solid #e9e1db;vertical-align:middle}
@@ -30,13 +30,13 @@
 .company-table td:nth-child(2){min-width:145px}
 .company-table td:nth-child(3){min-width:145px}
 .company-table td strong{font-weight:700}
-.company-table td small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.company-table td small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .company-status{color:#a34b2b;font-weight:750;white-space:nowrap}
 .row-menu{border:0;background:transparent;border-radius:5px;color:#65584f;font-weight:800;letter-spacing:1px;padding:7px 9px}
 .row-menu:hover{background:#f4eee9}
 .company-table td:last-child{text-align:center}
-.directory-foot{font-size:12px;color:var(--muted);padding-top:15px}
-.no-company-results{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}
+.directory-foot{font-size:14px;color:var(--muted);padding-top:15px}
+.no-company-results{text-align:center;color:var(--muted);padding:28px 10px;font-size:15px}
 @media(max-width:1000px){
  .company-directory{padding:18px}
  .company-table-wrap{overflow:visible}
@@ -44,15 +44,15 @@
  .company-table thead{display:none}
  .company-table tbody{display:grid;grid-template-columns:1fr;gap:10px}
  .company-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
- .company-table tbody td{display:block;min-width:0!important;padding:8px 4px;border-bottom:0;border-top:1px solid #f0e9e2;overflow-wrap:anywhere;font-size:13px}
+ .company-table tbody td{display:block;min-width:0!important;padding:8px 4px;border-bottom:0;border-top:1px solid #f0e9e2;overflow-wrap:anywhere;font-size:15px}
  .company-table tbody td:first-child,.company-table tbody td:nth-child(2){border-top:0}
- .company-table tbody td::before{content:attr(data-label);display:block;text-transform:uppercase;letter-spacing:.03em;font-size:10px;font-weight:750;color:#81766e;margin-bottom:4px}
+ .company-table tbody td::before{content:attr(data-label);display:block;text-transform:uppercase;letter-spacing:.03em;font-size:12px;font-weight:750;color:#81766e;margin-bottom:4px}
  .company-table tbody td:last-child{grid-column:1/-1;text-align:left}
  .company-table tbody td:last-child::before{display:none}
 }
 @media(max-width:620px){
  .companies-page-head{margin-bottom:18px}
- .companies-page-head h1{font-size:25px}
+ .companies-page-head h1{font-size:27px}
  .directory-head{display:block}
  .directory-actions{margin-top:14px}
  .directory-actions button{flex:1}
