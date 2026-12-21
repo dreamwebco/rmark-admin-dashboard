@@ -316,3 +316,138 @@ body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-gr
   line-height: 1.2;
   cursor: pointer;
 }
+
+
+/* ===== CERTIFIED HOME — ATTESTATION STATUS VARIANTS (PDF 24, 27, 29, 32) ===== */
+body[data-company-page="certified-home"] .attestation-state-nav {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:-12px 0 12px;
+  padding:8px 10px;
+  border:1px solid #e8e1da;
+  border-radius:7px;
+  background:#fff;
+}
+body[data-company-page="certified-home"] .attestation-state-nav>span {
+  margin-right:4px;
+  color:#81766e;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.05em;
+}
+body[data-company-page="certified-home"] .attestation-state-nav a {
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:4px 9px;
+  border:1px solid transparent;
+  border-radius:5px;
+  color:#715f53;
+  font-size:12px;
+  font-weight:650;
+  text-decoration:none;
+}
+body[data-company-page="certified-home"] .attestation-state-nav a:hover {
+  background:#f7f2ed;
+  border-color:#e8ddd3;
+}
+body[data-company-page="certified-home"] .attestation-state-nav a.active {
+  background:#f3e8df;
+  border-color:#e6d3c4;
+  color:#984a2c;
+}
+body[data-company-page="certified-home"] .attestation-status-banner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:20px;
+  min-height:80px;
+  margin:0 0 22px;
+  padding:12px 15px 12px 19px;
+  border:1px solid #ead4c3;
+  border-radius:9px;
+  border-left:4px solid #d87543;
+  background:#fff1e6;
+}
+body[data-company-page="certified-home"] .attestation-status-copy { min-width:0; }
+body[data-company-page="certified-home"] .attestation-status-kicker {
+  display:block;
+  margin-bottom:3px;
+  color:#a34b2b;
+  font-size:11px;
+  font-weight:800;
+}
+body[data-company-page="certified-home"] .attestation-status-copy h2 {
+  margin:0 0 3px;
+  color:#382f2a;
+  font-size:20px;
+  line-height:1.25;
+}
+body[data-company-page="certified-home"] .attestation-status-copy p {
+  margin:0;
+  color:#766b63;
+  font-size:13px;
+  line-height:1.4;
+}
+body[data-company-page="certified-home"] .attestation-status-deadline {
+  display:grid;
+  gap:1px;
+  min-width:95px;
+}
+body[data-company-page="certified-home"] .attestation-status-deadline strong {
+  color:#9b4b2e;
+  font-size:14px;
+}
+body[data-company-page="certified-home"] .attestation-status-deadline span {
+  color:#766b63;
+  font-size:11px;
+}
+body[data-company-page="certified-home"] .attestation-status-actions {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+}
+body[data-company-page="certified-home"] .attestation-status-actions button {
+  min-height:34px;
+  padding:7px 12px;
+  font-size:12px;
+}
+body[data-company-page="certified-home"] .attestation-status-banner.state-waiting {
+  background:#fff1e6;
+}
+body[data-company-page="certified-home"] .attestation-status-banner.state-officer {
+  background:#fff1e6;
+}
+body[data-company-page="certified-home"] .attestation-status-banner.state-complete {
+  border-color:#c8dfd0;
+  border-left-color:#39775b;
+  background:#e8f4ec;
+}
+body[data-company-page="certified-home"] .attestation-status-banner.state-complete .attestation-status-kicker,
+body[data-company-page="certified-home"] .attestation-status-banner.state-complete .attestation-status-deadline strong {
+  color:#39775b;
+}
+@media(max-width:850px) {
+  body[data-company-page="certified-home"] .attestation-status-banner {
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  body[data-company-page="certified-home"] .attestation-status-actions {
+    grid-column:1/-1;
+    justify-content:flex-start;
+  }
+}
+@media(max-width:600px) {
+  body[data-company-page="certified-home"] .attestation-state-nav { gap:5px; }
+  body[data-company-page="certified-home"] .attestation-state-nav>span { width:100%; }
+  body[data-company-page="certified-home"] .attestation-state-nav a { font-size:11px; }
+  body[data-company-page="certified-home"] .attestation-status-banner {
+    grid-template-columns:1fr;
+    gap:9px;
+    padding:13px;
+  }
+  body[data-company-page="certified-home"] .attestation-status-actions { grid-column:auto; }
+}
