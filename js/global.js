@@ -807,7 +807,8 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
       indicator.textContent = "↕";
 
       button.append(labelNode, indicator);
-      th.append(button);
+      /* Replace the original header text; appending leaves a duplicate label behind. */
+      th.replaceChildren(button);
 
       button.addEventListener("click", () => {
         const current = th.getAttribute("aria-sort");
