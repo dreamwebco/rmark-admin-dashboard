@@ -243,3 +243,57 @@ body[data-company-page="certified-home"] .cert-message-count{display:inline-flex
 /* Developer navigation between pre-certification and certified Company views. */
 body[data-company-page="home"] .company-topbar .company-preview-link{margin-right:auto;color:#9b4b2e;font-size:12px;font-weight:700;text-decoration:none}
 body[data-company-page="home"] .company-topbar .company-preview-link:hover{text-decoration:underline}
+
+
+/* ===== CERTIFIED HOME — ALIGN SHARED COMPONENT TYPOGRAPHY WITH COMPANY DASHBOARD =====
+   Shared navigation, stakeholder, section and message components use the exact
+   same readable type scale as the pre-certification Company Dashboard.
+   Certified-only download and attestation content keeps its own hierarchy. */
+body[data-company-page="certified-home"] { font-size:18px; line-height:1.5; }
+body[data-company-page="certified-home"] .company-sidebar .nav-label { font-size:11px; }
+body[data-company-page="certified-home"] .company-sidebar .nav a { font-size:14px; line-height:1.3; min-height:38px; }
+body[data-company-page="certified-home"] .company-user { font-size:12px; }
+body[data-company-page="certified-home"] .company-user span { font-size:11px; }
+body[data-company-page="certified-home"] .company-topbar { font-size:14px; }
+body[data-company-page="certified-home"] .company-topbar .role-pill { font-size:14px; }
+body[data-company-page="certified-home"] .certified-title h1 { font-size:34px; line-height:1.2; }
+body[data-company-page="certified-home"] .certified-title p { font-size:17px; line-height:1.45; }
+
+/* Shared Company Stakeholders section */
+body[data-company-page="certified-home"] .certified-stakeholders .company-card h2,
+body[data-company-page="certified-home"] .certified-stakeholders h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid article>span { font-size:14px; }
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid h3 { font-size:17px; line-height:1.3; }
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid p { font-size:14px; line-height:1.45; min-height:40px; }
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid small { font-size:12px; }
+body[data-company-page="certified-home"] .certified-stakeholders .stakeholder-grid button { font-size:14px; padding:7px 12px; min-height:38px; }
+
+/* Shared Messages section and table */
+body[data-company-page="certified-home"] .certified-messages h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="certified-home"] .certified-messages .section-intro { font-size:16px; line-height:1.45; margin:0 0 10px; }
+body[data-company-page="certified-home"] .certified-messages .company-table { font-size:15px; }
+body[data-company-page="certified-home"] .certified-messages .company-table th { font-size:13px; padding:11px; }
+body[data-company-page="certified-home"] .certified-messages .company-table td { font-size:15px; padding:12px 11px; }
+body[data-company-page="certified-home"] .certified-messages .message-status { font-size:12px; }
+body[data-company-page="certified-home"] .certified-messages .company-table a { font-size:14px; }
+
+/* Certified-only sections follow the same heading/body scale where applicable. */
+body[data-company-page="certified-home"] .cert-download-section>h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="certified-home"] .cert-download-section>p { font-size:16px; line-height:1.45; }
+body[data-company-page="certified-home"] .cert-download-card .eyebrow { font-size:12px; }
+body[data-company-page="certified-home"] .cert-download-card h3 { font-size:18px; line-height:1.3; }
+body[data-company-page="certified-home"] .cert-download-card p { font-size:14px; line-height:1.45; }
+body[data-company-page="certified-home"] .cert-download-card .company-primary,
+body[data-company-page="certified-home"] .cert-download-card .company-secondary,
+body[data-company-page="certified-home"] .certified-attestation .company-secondary { font-size:14px; min-height:38px; padding:8px 14px; }
+body[data-company-page="certified-home"] .certified-attestation h2 { font-size:21px; line-height:1.25; }
+body[data-company-page="certified-home"] .certified-attestation p { font-size:16px; line-height:1.45; }
+body[data-company-page="certified-home"] .cert-message-count { font-size:11px; }
+
+@media(max-width:760px) {
+  body[data-company-page="certified-home"] .certified-title h1 { font-size:29px; }
+  body[data-company-page="certified-home"] .certified-title p { font-size:15px; }
+}
+@media(max-width:480px) {
+  body[data-company-page="certified-home"] .certified-title h1 { font-size:26px; }
+}
