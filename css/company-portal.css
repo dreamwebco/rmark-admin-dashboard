@@ -555,14 +555,3 @@ body[data-company-page="manage-qeds"] .company-page-head p,body[data-company-pag
   background: var(--rust-dark);
   border-color: var(--rust-dark);
 }
-.company-portal .qed-form-actions .company-secondary#saveQed,
-.company-portal .qed-form-actions .company-secondary#saveNewQed {
-  background: var(--rust);
-  border-color: var(--rust);
-  color: #fff;
-}
-.company-portal .qed-form-actions .company-secondary#saveQed:hover,
-.company-portal .qed-form-actions .company-secondary#saveNewQed:hover {
-  background: var(--rust-dark);
-  border-color: var(--rust-dark);
-}
