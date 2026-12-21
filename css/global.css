@@ -2,7 +2,7 @@
 :root{--ink:#29231f;--muted:#81766e;--rust:#a84420;--rust-dark:#873416;--cream:#f8f5f0;--paper:#fffdfa;--line:#e7ded5;--sand:#f1ebe3;--green:#dcebe1;--green-ink:#39745a;--shadow:0 1px 2px #2c1b1010}
 *{box-sizing:border-box}
 html{min-width:320px}
-body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 button{font:inherit;cursor:pointer}
 .app{min-height:100vh}
 .sidebar{position:fixed;inset:0 auto 0 0;width:clamp(158px,15.28vw,220px);background:linear-gradient(180deg,rgba(43,26,18,.88),rgba(30,23,19,.86) 72%,rgba(53,37,28,.9)),url('../assets/sidebarbg.png') center/cover no-repeat;color:#f8eee5;padding:16px 13px;display:flex;flex-direction:column;z-index:5}
@@ -14,13 +14,13 @@ button{font:inherit;cursor:pointer}
 .nav a:hover,.nav button:hover{background:#ffffff12}
 .nav a.active,.nav button.active{background:#a94420;color:white;box-shadow:inset 0 0 0 1px #c65c32}
 .nav .ico{width:18px;text-align:center;font-size:17px;flex:0 0 18px}
-.count{margin-left:auto;background:#4d6174;color:white;border-radius:4px;padding:2px 6px;font-size:11px;flex:0 0 auto}
+.count{margin-left:auto;background:#4d6174;color:white;border-radius:4px;padding:2px 6px;font-size:13px;flex:0 0 auto}
 .count.red{background:#b92d36}
 .user{margin-top:auto;border-top:1px solid #806c5b;padding:15px 7px 7px;display:flex;align-items:center;gap:8px;font-size:12px}
 .user span{display:block;color:#c7b8aa;font-size:9px}
 .avatar{width:30px;height:30px;border-radius:50%;background:#a94420;display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 30px}
 .main{margin-left:clamp(158px,15.28vw,220px);padding:clamp(22px,2.36vw,34px) clamp(20px,2.36vw,34px) 48px;max-width:1820px}
 .hidden{display:none!important}
-.toast{position:fixed;bottom:22px;right:22px;background:#2d211a;color:#fff;padding:11px 15px;border-radius:7px;box-shadow:0 5px 20px #0002;opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s;z-index:20;font-size:12px}
+.toast{position:fixed;bottom:22px;right:22px;background:#2d211a;color:#fff;padding:11px 15px;border-radius:7px;box-shadow:0 5px 20px #0002;opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s;z-index:20;font-size:14px}
 .toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;padding:10px 14px}.brand{height:58px;margin-bottom:12px}.nav-label{margin-left:3px}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav a,.nav button{font-size:12px;padding:8px}.nav .ico{font-size:14px;width:15px;flex-basis:15px}.user{display:none}.main{margin-left:0;padding:18px 14px 30px}}
