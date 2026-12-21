@@ -40,8 +40,29 @@ $('recordMainContent').innerHTML=cards;
 $('inspectionCard').classList.toggle('hidden',n<10);
 $('progressStages').querySelectorAll('div').forEach((el,i)=>{el.classList.toggle('complete',i<x.step-1);el.classList.toggle('current',i===x.step-1);el.querySelector('small').textContent=i<x.step-1?'Complete':i===x.step-1?'Current Stage':'Upcoming'});
 const files=['company-setup.html','application-draft.html','general-application.html','documentation-package.html','officer-confirmation.html','engineering-report-pending.html','final-review-report-uploaded.html','engineering-report-preview.html'];
-if($('prevPage')){$('prevPage').href='./'+files[n-7];}
-if($('nextPage')){$('nextPage').href=n===13?'./engineering-report-preview.html':'./'+files[n-5];}
+const stepNames=['Company Setup','Application Draft','General Application','Documentation Package','Officer Confirmation','Engineering Report Pending','Final Review · Report Uploaded','Engineering Report Preview'];
+let stepNav=document.querySelector('.record-review-nav');
+if(!stepNav){
+ stepNav=document.createElement('nav');stepNav.className='record-review-nav step-access-nav';
+ stepNav.innerHTML='<div><b>Company Workflow Steps</b><p>Use these links to move between the example stages and review each section.</p></div><div class="review-controls"><a class="step-prev">← Previous step</a><a class="step-next">Next step →</a><a href="./company-setup.html">All steps and sections</a></div>';
+ document.querySelector('.company-record').append(stepNav);
+}
+stepNav.querySelector('b').textContent='Company Workflow Steps';
+const controls=stepNav.querySelector('.review-controls');
+if(controls){
+ const prev=controls.querySelector('#prevPage,.step-prev');
+ const next=controls.querySelector('#nextPage,.step-next');
+ if(prev){prev.href='./'+files[Math.max(0,n-7)];prev.textContent='← Previous step';if(n===6)prev.style.display='none';}
+ if(next){next.href='./'+files[Math.min(7,n-5)];next.textContent='Next step →';if(n===13)next.style.display='none';}
+ if(!controls.querySelector('a[href="./company-setup.html"]:not(#prevPage)')){const all=document.createElement('a');all.href='./company-setup.html';all.textContent='All steps and sections';controls.append(all);}
+}
+let stepLinks=stepNav.querySelector('.step-access-links');
+if(!stepLinks){stepLinks=document.createElement('div');stepLinks.className='step-access-links';stepNav.append(stepLinks);}
+stepLinks.innerHTML=files.map((file,i)=>'<a href="./'+file+'" '+(i===n-6?'aria-current="page"':'')+'>'+(i+1)+'. '+stepNames[i]+'</a>').join('');
+if(!document.getElementById('step-access-styles')){
+ const style=document.createElement('style');style.id='step-access-styles';style.textContent='.step-access-nav{margin-top:18px}.step-access-links{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.step-access-links a{font-size:11px;color:#984624;text-decoration:none;font-weight:700}.step-access-links a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.step-access-links a:hover{text-decoration:underline}.step-access-nav .review-controls a{cursor:pointer}';
+ document.head.append(style);
+}
 document.querySelectorAll('[data-record-toast]').forEach(b=>b.addEventListener('click',()=>{const t=$('toast');t.textContent=b.dataset.recordToast+' · Demo action';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}));
 document.querySelectorAll('.application-section>button').forEach(b=>b.addEventListener('click',()=>{const section=b.closest('.application-section');const wasOpen=section.classList.contains('open');section.classList.toggle('open',!wasOpen);b.setAttribute('aria-expanded',String(!wasOpen));b.querySelector('em').textContent=wasOpen?'+':'−';const content=section.querySelector('.section-content');if(content)content.remove();else{const key=section.querySelector('b').textContent;const temp=document.createElement('div');temp.innerHTML=sections(key==='General Application'?'general':key==='Documentation Package'?'docs':'officer');const replacement=temp.querySelector('.application-section.open .section-content');if(replacement)section.append(replacement);}}));
 })();
