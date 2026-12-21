@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>R-Mark Certification · Companies</title>
+<link rel="stylesheet" href="./css/global.css"><link rel="stylesheet" href="./css/dashboard.css"><link rel="stylesheet" href="./css/company.css"></head>
+<body><div class="app"><aside class="sidebar">
+  <div class="brand"><img src="./assets/logo.png" alt="R-Mark Certification logo"></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="./index.html" data-nav="dashboard"><span class="ico">▦</span>Dashboard</a>
+    <a href="./companies.html" data-nav="companies"><span class="ico">▤</span>Companies <span class="count">17</span></a>
+    <a href="./annual-attestation.html" data-nav="annual"><span class="ico">▦</span>Annual Attestation <span class="count">8</span></a>
+    <a href="#" data-nav="maintenance"><span class="ico">☷</span>Maintenance</a>
+    <a href="#" data-nav="communications"><span class="ico">♧</span>Communications <span class="count red">2</span></a>
+  </nav>
+  <div class="user"><div class="avatar">AD</div><div><b>Admin</b><span>Staff Portal</span></div></div>
+</aside><main class="main"><section class="companies-view" id="companiesView" aria-labelledby="companiesTitle">
+  <header class="companies-page-head">
+    <div><h1 id="companiesTitle">Companies</h1><p>Find and open a company record at any certification stage.</p></div>
+  </header>
+  <section class="panel company-directory">
+    <div class="directory-head">
+      <div><div class="directory-title">Company Directory <span class="directory-count">17</span></div><p>Browse all 17 companies, including those with no open staff action.</p></div>
+      <div class="directory-actions"><button class="secondary-btn" id="exportCompanies">⇩ &nbsp;Export</button><button class="primary" id="addNewCompany">＋ &nbsp;Add New Company</button></div>
+    </div>
+    <div class="directory-toolbar">
+      <label class="company-search"><span aria-hidden="true">⌕</span><input id="companySearch" type="search" placeholder="Search by company, contact or email" aria-label="Search companies"></label>
+      <button class="secondary-btn" id="toggleCompanyFilters" aria-expanded="false">☷ &nbsp;Filters</button>
+      <div class="filter-controls hidden" id="companyFilters">
+        <label>Status <select id="companyStatus"><option value="">All statuses</option><option>New Company</option><option>Engineering Review</option><option>Prepare &amp; Submit</option><option>Final Review &amp; Issuance</option></select></label>
+        <button class="text-action" id="clearCompanyFilters">Clear filters</button>
+      </div>
+    </div>
+    <div class="company-table-wrap"><table class="company-table">
+      <thead><tr><th>Company ↕</th><th>Primary Contact</th><th>Status ↕</th><th>Last Attestation</th><th>Last Log On ↕</th><th>Actions</th></tr></thead>
+      <tbody id="companyRows">
+        <tr data-company="Ironbridge Rack Systems" data-contact="Avery Chen avery.chen@example.com" data-status="New Company"><td data-label="Company"><strong>Ironbridge Rack Systems</strong></td><td data-label="Primary Contact">Avery Chen<small>avery.chen@example.com</small></td><td data-label="Status"><span class="company-status">New Company</span></td><td data-label="Last Attestation">Not applicable</td><td data-label="Last Log On">Not recorded</td><td data-label="Actions"><button class="row-menu" data-company-open="Ironbridge Rack Systems" aria-label="Open Ironbridge Rack Systems actions">•••</button></td></tr>
+        <tr data-company="Northline Rack Systems" data-contact="Sample contact contact@example.com" data-status="Engineering Review"><td data-label="Company"><strong>Northline Rack Systems</strong></td><td data-label="Primary Contact">Sample contact<small>contact@example.com</small></td><td data-label="Status"><span class="company-status">Engineering Review</span></td><td data-label="Last Attestation">Not yet attested</td><td data-label="Last Log On">Dec 4 · 9:02 AM ET</td><td data-label="Actions"><button class="row-menu" data-company-open="Northline Rack Systems" aria-label="Open Northline Rack Systems actions">•••</button></td></tr>
+        <tr data-company="Summit Storage Works" data-contact="Sample contact contact@example.com" data-status="Prepare &amp; Submit"><td data-label="Company"><strong>Summit Storage Works</strong></td><td data-label="Primary Contact">Sample contact<small>contact@example.com</small></td><td data-label="Status"><span class="company-status">Prepare &amp; Submit</span></td><td data-label="Last Attestation">Not yet attested</td><td data-label="Last Log On">Dec 3, 2026</td><td data-label="Actions"><button class="row-menu" data-company-open="Summit Storage Works" aria-label="Open Summit Storage Works actions">•••</button></td></tr>
+        <tr data-company="Harbor Steel Systems" data-contact="Sample contact contact@example.com" data-status="Final Review &amp; Issuance"><td data-label="Company"><strong>Harbor Steel Systems</strong></td><td data-label="Primary Contact">Sample contact<small>contact@example.com</small></td><td data-label="Status"><span class="company-status">Final Review &amp; Issuance</span></td><td data-label="Last Attestation">Not yet attested</td><td data-label="Last Log On">Dec 2, 2026</td><td data-label="Actions"><button class="row-menu" data-company-open="Harbor Steel Systems" aria-label="Open Harbor Steel Systems actions">•••</button></td></tr>
+      </tbody>
+    </table><div class="no-company-results hidden" id="noCompanyResults">No companies match your search.</div></div>
+    <div class="directory-foot" id="companyResultCount">4 sample rows shown · 17 companies in this example</div>
+  </section>
+</section>
+
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<script>
+const toast=document.getElementById('toast');let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);}
+document.querySelectorAll('[data-toast]').forEach(button=>button.addEventListener('click',()=>notify(button.dataset.toast)));
+document.querySelectorAll('[data-nav="maintenance"],[data-nav="communications"]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();notify(link.dataset.nav==='maintenance'?'Maintenance Standards is planned for a later screen.':'Communications Inbox is planned for a later screen.');}));
+
+const search=document.getElementById('companySearch'),status=document.getElementById('companyStatus'),rows=[...document.querySelectorAll('#companyRows tr')];
+function filterCompanies(){const q=search.value.trim().toLowerCase();let visible=0;rows.forEach(row=>{const show=(row.dataset.company+' '+row.dataset.contact).toLowerCase().includes(q)&&(!status.value||row.dataset.status===status.value);row.classList.toggle('hidden',!show);if(show)visible++;});document.getElementById('noCompanyResults').classList.toggle('hidden',visible!==0);document.getElementById('companyResultCount').textContent=visible+' sample rows shown · 17 companies in this example';}
+search.addEventListener('input',filterCompanies);status.addEventListener('change',filterCompanies);
+document.getElementById('toggleCompanyFilters').addEventListener('click',()=>{const box=document.getElementById('companyFilters');box.classList.toggle('hidden');document.getElementById('toggleCompanyFilters').setAttribute('aria-expanded',String(!box.classList.contains('hidden')));});
+document.getElementById('clearCompanyFilters').addEventListener('click',()=>{search.value='';status.value='';filterCompanies();});
+document.getElementById('exportCompanies').addEventListener('click',()=>{const visible=rows.filter(row=>!row.classList.contains('hidden'));const csv=[['Company','Primary Contact','Email','Status','Last Attestation','Last Log On'],...visible.map(row=>[row.dataset.company,row.children[1].childNodes[0].textContent.trim(),row.children[1].querySelector('small').textContent,row.dataset.status,row.children[3].textContent.trim(),row.children[4].textContent.trim()])].map(line=>line.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='r-mark-company-directory.csv';a.click();URL.revokeObjectURL(url);notify('Company directory exported.');});
+document.getElementById('addNewCompany').addEventListener('click',()=>notify('The Add New Company form will be built as its own screen.'));
+document.querySelectorAll('[data-company-open]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.companyOpen==='Ironbridge Rack Systems')location.href='./company-setup.html';else notify('Opening '+button.dataset.companyOpen+' company record.');}));
+
+</script></body></html>
