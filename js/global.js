@@ -566,3 +566,90 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
     });
   });
 })();
+
+
+/* ===== PDF MODAL INTERACTIONS =====
+   Shared dialog handling for Add Company, document previews, certification
+   actions, and Maintenance standard create/edit forms. */
+(() => {
+  "use strict";
+
+  const notifyModalAction = (message) => {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.clearTimeout(window.__modalToastTimer);
+    window.__modalToastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+  };
+
+  document.querySelectorAll("[data-modal-open]").forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      const id = trigger.dataset.modalOpen;
+      const dialog = document.getElementById(id);
+      if (!dialog) return;
+      event.preventDefault();
+      if (trigger.hasAttribute("data-edit-standard")) {
+        const row = trigger.closest("tr");
+        const fields = dialog.querySelectorAll("input");
+        if (fields[0]) fields[0].value = row?.children[1]?.textContent.trim() || "";
+        if (fields[1]) fields[1].value = row?.children[2]?.textContent.trim() || "";
+      }
+      if (dialog.showModal) dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll("[data-edit-standard]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const dialog = document.getElementById("editStandardModal");
+      if (!dialog) return;
+      const row = trigger.closest("tr");
+      const fields = dialog.querySelectorAll("input");
+      if (fields[0]) fields[0].value = row?.children[1]?.textContent.trim() || "";
+      if (fields[1]) fields[1].value = row?.children[2]?.textContent.trim() || "";
+      if (dialog.showModal) dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll("[data-modal-close]").forEach((button) => {
+    button.addEventListener("click", () => button.closest("dialog")?.close());
+  });
+
+  document.querySelectorAll("dialog.app-modal").forEach((dialog) => {
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+
+  document.getElementById("addCompanyForm")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    document.getElementById("addCompanyModal")?.close();
+    event.currentTarget.reset();
+    notifyModalAction("Company created in this demo.");
+  });
+
+  document.querySelectorAll("[data-modal-form]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const type = form.dataset.modalForm;
+      if (type === "manual-attestation") {
+        const start = form.elements.startDate.value;
+        const end = form.elements.endDate.value;
+        if (end < start) {
+          form.elements.endDate.setCustomValidity("End Date must be on or after Start Date.");
+          form.elements.endDate.reportValidity();
+          form.elements.endDate.setCustomValidity("");
+          return;
+        }
+      }
+      const dialog = form.closest("dialog");
+      dialog?.close();
+      if (type === "add-standard") notifyModalAction("Standard created in this demo.");
+      else if (type === "edit-standard") notifyModalAction("Standard updated in this demo.");
+      else if (type === "pause") notifyModalAction("Certification paused in this demo.");
+      else if (type === "revoke") notifyModalAction("Certification revocation recorded in this demo.");
+      else if (type === "manual-attestation") notifyModalAction("Manual attestation window opened in this demo.");
+      form.reset();
+    });
+  });
+})();
