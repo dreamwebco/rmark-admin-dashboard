@@ -826,3 +826,31 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
     });
   });
 })();
+
+/* ===== COMPANY PORTAL — PDF 1–10 interactions ===== */
+(() => {
+ "use strict";
+ const page=document.body.dataset.companyPage;
+ if(!page)return;
+ const toast=document.getElementById("toast");let timer;
+ const notify=(message)=>{if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),2400);};
+ document.querySelectorAll("[data-company-placeholder]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();notify(el.dataset.companyPlaceholder+" will be implemented in the next Company screens.");}));
+ document.querySelectorAll("[data-company-toast]").forEach(el=>el.addEventListener("click",()=>notify(el.dataset.companyToast)));
+ if(page!=="application")return;
+ document.querySelectorAll(".application-toggle:not(.static-toggle)").forEach(toggle=>toggle.addEventListener("click",()=>{
+  const section=toggle.closest(".application-section"),content=section?.querySelector(".application-content");if(!content)return;
+  const opening=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(opening));section.classList.toggle("open",opening);content.hidden=!opening;const icon=toggle.querySelector("i");if(icon)icon.textContent=opening?"⌃":"⌄";
+ }));
+ const addEntry=(buttonId,hostId,className,title,fields,actionLabel)=>{
+  const button=document.getElementById(buttonId);button?.addEventListener("click",()=>{
+   const host=document.getElementById(hostId);if(!host||host.firstElementChild)return;
+   const entry=document.createElement("div");entry.className=className;
+   const titleEl=document.createElement("div");titleEl.className="new-entry-title";titleEl.textContent=title;entry.append(titleEl);
+   const grid=document.createElement("div");grid.className="field-grid three";
+   fields.forEach(([label,placeholder,value])=>{const wrap=document.createElement("label");wrap.textContent=label;const input=document.createElement("input");input.placeholder=placeholder||"";if(value){input.value=value;input.disabled=true;}wrap.append(input);grid.append(wrap);});
+   entry.append(grid);const cancel=document.createElement("button");cancel.type="button";cancel.className="outline-action";cancel.textContent=actionLabel;cancel.addEventListener("click",()=>{entry.remove();button.hidden=false;});entry.append(cancel);host.append(entry);button.hidden=true;
+  });
+ };
+ addEntry("addLocation","newLocationHost","new-location","Manufacturing Location 2 · New",[["Facility","Enter facility name"],["Street Address","Enter street address"],["City","Enter city"],["State / Province","Select state / province"],["Country","Select country"],["Postal Code","Enter postal code"]],"Cancel New Location");
+ addEntry("addQed","newQedHost","new-qed","QED 2 · New",[["Active QED","Enter QED name"],["Role Status","","Pending details"],["Qualifications","","Credentials not yet provided"]],"Cancel New QED");
+})();
