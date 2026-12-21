@@ -43,4 +43,23 @@
 <script>
 document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent=b.dataset.demo+' · Demo action';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}));
 document.querySelectorAll('.application-section>button').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.application-section');const open=s.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.querySelector('em').textContent=open?'−':'+';}));
+</script>
+<style>.accordion-panel{padding:12px 14px 14px;border-top:1px solid #e7ded5;background:#fffdfa;display:grid;gap:8px}.accordion-detail{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:12px;font-size:13px;line-height:1.45}.accordion-detail b{color:#655950}.application-section.open>button{background:#f8f1eb}.application-section.open>button em{color:#a84420;font-weight:800}@media(max-width:650px){.accordion-detail{grid-template-columns:1fr;gap:2px}}</style>
+<script>
+const accordionDetails={"General Application":[["Company","Ironbridge Rack Systems"],["Country","United States"],["Primary Contact","Avery Chen · avery.chen@example.com"],["Phone","On file"],["Website","On file"],["RMI Member in Good Standing","Yes"]],"Corporate Officer & Manufacturing Locations":[["Corporate Officer","Morgan Lee · morgan.lee@example.com"],["Officer Confirmation","Submitted · Dec. 4, 2026"],["Manufacturing Locations","1 location submitted"],["Location Status","Included in submitted application"]],"Qualified Engineering Delegate":[["QED 1","Taylor Brooks"],["QED 2","Jordan Cole"],["Credentials","Submitted for review"]],"Product / Model & Standard":[["Product / Model","Ironbridge Rack Systems product line"],["Standard","MH16.1 · Structural"],["Application Status","Submitted"]],"Documentation Package":[["Material Integrity","Material Integrity SOP.pdf · Uploaded"],["Product Integrity","Product Integrity documentation · Uploaded"],["Welding Integrity","Welding Integrity SOP.pdf · Uploaded"],["Supporting Evidence","3 documents submitted"]],"Certifications":[["R-Mark Certificate.pdf","Uploaded by Jamie Rivera · Dec. 8, 2026"],["Certificate Status","Issued"],["Certificate Type","R-Mark Certification"]],"License Agreement":[["Signed License Agreement","Not yet uploaded"],["Required Action","Upload the signed License Agreement to complete certification."],["Status","Pending RMark Admin"]]};
+document.querySelectorAll('.application-section>button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const section=button.closest('.application-section');
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  let panel=section.querySelector('.accordion-panel');
+  if(expanded){if(panel)panel.remove();return;}
+  if(!panel){
+   const title=button.querySelector('b')?.textContent.trim()||'Details';
+   const rows=accordionDetails[title]||[['Status','Submitted information is available for admin review.']];
+   panel=document.createElement('div');panel.className='accordion-panel';
+   panel.innerHTML=rows.map(([label,value])=>'<div class="accordion-detail"><b>'+label+'</b><span>'+value+'</span></div>').join('');
+   section.append(panel);
+  }
+ });
+});
 </script></body></html>
