@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="./css/global.css">
 <link rel="stylesheet" href="./css/dashboard.css">
 <link rel="stylesheet" href="./css/company.css">
+<link rel="stylesheet" href="./css/new-pages.css">
 
 </head>
 <body>
@@ -65,7 +66,7 @@
   </section>
 </div>
 
-</main>
+<dialog class="app-modal" id="addCompanyModal" aria-labelledby="addCompanyTitle"><form id="addCompanyForm"><header class="app-modal-head"><div><h2 id="addCompanyTitle">Add New Company</h2><p>Enter the company details and name a Primary Contact.</p></div><button type="button" class="modal-x" data-modal-close aria-label="Close">×</button></header><div class="modal-fields"><label>Company Name *<input name="companyName" required placeholder="Enter company name"></label><label>Start Date *<input name="startDate" type="text" value="12/01/2026" required></label><label>Primary Contact Name *<input name="contactName" required placeholder="Enter full name"></label><label>Primary Contact Email *<input name="contactEmail" type="email" required placeholder="name@example.com"></label><div class="modal-upload"><b>Company Logo (Optional)</b><p>You can create the company without a logo.</p><input type="file" name="companyLogo" accept="image/*"></div></div><footer class="app-modal-actions"><button type="button" class="secondary-btn" data-modal-close>Cancel</button><button type="submit" class="primary">Create</button></footer></form></dialog></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 <script src="./js/global.js" defer></script>
