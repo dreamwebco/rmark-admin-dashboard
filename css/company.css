@@ -64,3 +64,15 @@
  .company-table tbody td:nth-child(2){border-top:1px solid #f0e9e2}
  .company-table tbody td:last-child{grid-column:auto}
 }
+
+
+/* Companies directory — per-row Actions dropdown */
+.company-row-actions{position:relative;display:inline-flex;justify-content:center}
+.company-row-actions .row-menu{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.company-row-menu{position:absolute;z-index:30;top:calc(100% + 4px);right:0;min-width:158px;padding:5px;background:#fff;border:1px solid #e5ddd6;border-radius:7px;box-shadow:0 8px 22px #30292324;text-align:left}
+.company-row-menu.hidden{display:none}
+.company-row-menu button{display:block;width:100%;padding:9px 11px;border:0;border-radius:4px;background:transparent;color:#493b32;text-align:left;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.company-row-menu button:hover{background:#f6f1eb;color:#984a2c}
+.company-row-menu button[data-company-action="Suspend"]{color:#a33d32}
+.company-row-menu button[data-company-action="Suspend"]:hover{background:#fbefed}
+@media(max-width:1000px){.company-row-actions{justify-content:flex-start}.company-row-menu{right:auto;left:0}}
