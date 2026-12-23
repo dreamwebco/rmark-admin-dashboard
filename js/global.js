@@ -854,3 +854,51 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
  addEntry("addLocation","newLocationHost","new-location","Manufacturing Location 2 · New",[["Facility","Enter facility name"],["Street Address","Enter street address"],["City","Enter city"],["State / Province","Select state / province"],["Country","Select country"],["Postal Code","Enter postal code"]],"Cancel New Location");
  addEntry("addQed","newQedHost","new-qed","QED 2 · New",[["Active QED","Enter QED name"],["Role Status","","Pending details"],["Qualifications","","Credentials not yet provided"]],"Cancel New QED");
 })();
+
+
+/* ===== ADMIN COMPANIES — ROW ACTIONS MENU =====
+   Scoped to the Companies directory; does not change other Admin screens. */
+(() => {
+  "use strict";
+  const view = document.getElementById("companiesView");
+  if (!view) return;
+
+  const closeMenus = (except) => {
+    view.querySelectorAll(".company-row-menu").forEach((menu) => {
+      if (menu === except) return;
+      menu.classList.add("hidden");
+      menu.closest(".company-row-actions")?.querySelector("[data-company-menu-toggle]")?.setAttribute("aria-expanded", "false");
+    });
+  };
+
+  view.querySelectorAll("[data-company-menu-toggle]").forEach((toggle) => {
+    toggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const menu = toggle.parentElement.querySelector(".company-row-menu");
+      const opening = menu.classList.contains("hidden");
+      closeMenus(menu);
+      menu.classList.toggle("hidden", !opening);
+      toggle.setAttribute("aria-expanded", String(opening));
+    });
+  });
+
+  view.querySelectorAll("[data-company-action]").forEach((action) => {
+    action.addEventListener("click", () => {
+      const company = action.closest("tr")?.dataset.company || "Company";
+      const selected = action.dataset.companyAction;
+      closeMenus();
+      const toast = document.getElementById("toast");
+      if (toast) {
+        toast.textContent = selected + " selected for " + company + ".";
+        toast.classList.add("show");
+        window.clearTimeout(window.__companyActionToastTimer);
+        window.__companyActionToastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+    });
+  });
+
+  document.addEventListener("click", () => closeMenus());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenus();
+  });
+})();
