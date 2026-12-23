@@ -76,3 +76,10 @@
 .company-row-menu button[data-company-action="Suspend"]{color:#a33d32}
 .company-row-menu button[data-company-action="Suspend"]:hover{background:#fbefed}
 @media(max-width:1000px){.company-row-actions{justify-content:flex-start}.company-row-menu{right:auto;left:0}}
+
+
+/* Companies directory — keep the row menu above the table scroll frame. */
+.company-row-menu[style*="position: fixed"] {
+  max-height: none;
+  overflow: visible;
+}
