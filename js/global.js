@@ -879,6 +879,7 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
   view.querySelectorAll("[data-company-menu-toggle]").forEach((toggle) => {
     const menu = toggle.parentElement.querySelector(".company-row-menu");
     const parent = menu.parentElement;
+    menu.dataset.companyName = toggle.closest("tr")?.dataset.company || "Company";
 
     toggle.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -912,7 +913,7 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
 
   view.querySelectorAll("[data-company-action]").forEach((action) => {
     action.addEventListener("click", () => {
-      const company = action.closest("tr")?.dataset.company || "Company";
+      const company = action.closest(".company-row-menu")?.dataset.companyName || "Company";
       const selected = action.dataset.companyAction;
       closeMenus();
       const toast = document.getElementById("toast");
