@@ -857,28 +857,56 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
 
 
 /* ===== ADMIN COMPANIES — ROW ACTIONS MENU =====
-   Scoped to the Companies directory; does not change other Admin screens. */
+   Scoped to the Companies directory. Menus are temporarily placed at the
+   document level so the table's horizontal-scroll frame cannot clip them. */
 (() => {
   "use strict";
   const view = document.getElementById("companiesView");
   if (!view) return;
 
-  const closeMenus = (except) => {
-    view.querySelectorAll(".company-row-menu").forEach((menu) => {
-      if (menu === except) return;
+  const activeMenus = new Map();
+
+  const closeMenus = () => {
+    activeMenus.forEach(({ menu, parent, toggle }) => {
       menu.classList.add("hidden");
-      menu.closest(".company-row-actions")?.querySelector("[data-company-menu-toggle]")?.setAttribute("aria-expanded", "false");
+      menu.removeAttribute("style");
+      parent.append(menu);
+      toggle.setAttribute("aria-expanded", "false");
     });
+    activeMenus.clear();
   };
 
   view.querySelectorAll("[data-company-menu-toggle]").forEach((toggle) => {
+    const menu = toggle.parentElement.querySelector(".company-row-menu");
+    const parent = menu.parentElement;
+
     toggle.addEventListener("click", (event) => {
       event.stopPropagation();
-      const menu = toggle.parentElement.querySelector(".company-row-menu");
-      const opening = menu.classList.contains("hidden");
-      closeMenus(menu);
-      menu.classList.toggle("hidden", !opening);
-      toggle.setAttribute("aria-expanded", String(opening));
+      const alreadyOpen = activeMenus.has(toggle);
+      closeMenus();
+      if (alreadyOpen) return;
+
+      const rect = toggle.getBoundingClientRect();
+      document.body.append(menu);
+      menu.classList.remove("hidden");
+      menu.style.position = "fixed";
+      menu.style.zIndex = "10000";
+      menu.style.right = "auto";
+      menu.style.left = "0";
+      menu.style.top = "0";
+      menu.style.maxHeight = "none";
+      menu.style.overflow = "visible";
+
+      const menuRect = menu.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const openUp = spaceBelow < menuRect.height + 8 && rect.top > menuRect.height;
+      const top = openUp ? rect.top - menuRect.height - 4 : rect.bottom + 4;
+      const left = Math.max(8, Math.min(rect.right - menuRect.width, window.innerWidth - menuRect.width - 8));
+      menu.style.top = top + "px";
+      menu.style.left = left + "px";
+
+      activeMenus.set(toggle, { menu, parent, toggle });
+      toggle.setAttribute("aria-expanded", "true");
     });
   });
 
@@ -901,4 +929,6 @@ document.querySelectorAll('.application-section>button').forEach(b=>b.addEventLi
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenus();
   });
+  window.addEventListener("resize", closeMenus);
+  window.addEventListener("scroll", closeMenus, true);
 })();
